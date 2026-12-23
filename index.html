@@ -1,0 +1,2034 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Український сувенір — Крафтовий бренд «ЕТНО-СТИЛЬ»</title>
+  <meta name="description" content="Майстерня сучасного етнодизайну «Український сувенір» (ЕТНО-СТИЛЬ), м. Запоріжжя. Сувеніри ручної роботи з автентичними орнаментами." />
+
+  <!-- Google Fonts: Playfair Display + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet.js CSS for Realistic Interactive Map of Zaporizhzhia -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#183823',
+            forestDark: '#112919',
+            terracotta: '#9E3A24',
+            ochre: '#C49238',
+            ochreLight: '#D6A449',
+            linen: '#F9F6F0',
+            craft: '#EFE8DC',
+            ink: '#1F2421'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 10px 30px -12px rgba(24, 56, 35, 0.12)',
+            card: '0 16px 36px -14px rgba(31, 36, 33, 0.14)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==================== КАСТОМНІ РЕГУЛЯТОРИ (RANGE SLIDERS) ==================== */
+    input[type="range"].custom-slider {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    /* Світлий регулятор ціни в каталозі */
+    input[type="range"].slider-light {
+      background: #E2D9C8;
+    }
+    input[type="range"].slider-light::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+    }
+    input[type="range"].slider-light::-moz-range-track {
+      height: 6px;
+      border-radius: 999px;
+      background: transparent;
+    }
+    input[type="range"].slider-light::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid #9E3A24;
+      box-shadow: 0 2px 6px rgba(24, 56, 35, 0.25);
+      margin-top: -7px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    input[type="range"].slider-light::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid #9E3A24;
+      box-shadow: 0 2px 6px rgba(24, 56, 35, 0.25);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    input[type="range"].slider-light:hover::-webkit-slider-thumb {
+      transform: scale(1.15);
+      box-shadow: 0 0 0 6px rgba(158, 58, 36, 0.16);
+    }
+    input[type="range"].slider-light:hover::-moz-range-thumb {
+      transform: scale(1.15);
+      box-shadow: 0 0 0 6px rgba(158, 58, 36, 0.16);
+    }
+    input[type="range"].slider-light:focus::-webkit-slider-thumb {
+      box-shadow: 0 0 0 6px rgba(158, 58, 36, 0.22);
+    }
+
+    /* Темний регулятор тиражу в B2B-калькуляторі */
+    input[type="range"].slider-dark {
+      background: rgba(255, 255, 255, 0.18);
+    }
+    input[type="range"].slider-dark::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+    }
+    input[type="range"].slider-dark::-moz-range-track {
+      height: 6px;
+      border-radius: 999px;
+      background: transparent;
+    }
+    input[type="range"].slider-dark::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #F9F6F0;
+      border: 3px solid #D6A449;
+      box-shadow: 0 0 12px rgba(214, 164, 73, 0.55);
+      margin-top: -8px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    input[type="range"].slider-dark::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #F9F6F0;
+      border: 3px solid #D6A449;
+      box-shadow: 0 0 12px rgba(214, 164, 73, 0.55);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    input[type="range"].slider-dark:hover::-webkit-slider-thumb {
+      transform: scale(1.15);
+      box-shadow: 0 0 0 6px rgba(214, 164, 73, 0.25);
+    }
+    input[type="range"].slider-dark:hover::-moz-range-thumb {
+      transform: scale(1.15);
+      box-shadow: 0 0 0 6px rgba(214, 164, 73, 0.25);
+    }
+
+    /* Пульсуючий маркер майстерні на карті Leaflet */
+    .workshop-pin {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #9E3A24;
+      border: 3px solid #F9F6F0;
+      box-shadow: 0 3px 10px rgba(24, 56, 35, 0.45);
+    }
+    .workshop-pin::after {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 2px solid #9E3A24;
+      animation: pinPulse 1.8s infinite;
+    }
+    @keyframes pinPulse {
+      0% { transform: scale(0.7); opacity: 0.9; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+    .leaflet-popup-content-wrapper {
+      border-radius: 14px !important;
+      font-family: 'Inter', sans-serif !important;
+    }
+
+    /* 3D-переворот для конструктора крафтової бірки */
+    .perspective-1000 { perspective: 1000px; }
+    .preserve-3d { transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+
+    /* Текстури паперу для 3D-бірки */
+    .paper-craft {
+      background-color: #DEC8A4;
+      background-image: radial-gradient(rgba(110, 78, 42, 0.12) 1px, transparent 0), radial-gradient(rgba(255, 250, 240, 0.22) 1px, transparent 0);
+      background-size: 16px 16px;
+      background-position: 0 0, 8px 8px;
+    }
+    .paper-linen {
+      background-color: #F3ECE0;
+      background-image: linear-gradient(90deg, rgba(24, 56, 35, 0.03) 1px, transparent 1px), linear-gradient(rgba(24, 56, 35, 0.03) 1px, transparent 1px);
+      background-size: 12px 12px;
+    }
+    .paper-cotton {
+      background-color: #FCF9F2;
+      background-image: radial-gradient(rgba(196, 146, 56, 0.08) 1px, transparent 0);
+      background-size: 14px 14px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeUp 0.25s ease-out forwards; }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F9F6F0; }
+    ::-webkit-scrollbar-thumb { background: #C8B79E; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #183823; }
+  </style>
+</head>
+<body class="bg-linen text-ink font-sans antialiased selection:bg-forest selection:text-linen overflow-x-hidden">
+
+  <!-- ==================== ВБУДОВАНІ SVG-СИМВОЛИ (ЛОГОТИП ТА 6 ОРНАМЕНТІВ) ==================== -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+    <symbol id="brand-logo" viewBox="0 0 200 230">
+      <g fill="#C49238">
+        <rect x="94" y="10" width="12" height="12"/><rect x="82" y="22" width="12" height="12"/><rect x="106" y="22" width="12" height="12"/><rect x="94" y="34" width="12" height="12"/>
+        <rect x="94" y="150" width="12" height="12"/><rect x="82" y="162" width="12" height="12"/><rect x="106" y="162" width="12" height="12"/><rect x="94" y="174" width="12" height="12"/>
+        <rect x="24" y="80" width="12" height="12"/><rect x="12" y="92" width="12" height="12"/><rect x="36" y="92" width="12" height="12"/><rect x="24" y="104" width="12" height="12"/>
+        <rect x="164" y="80" width="12" height="12"/><rect x="152" y="92" width="12" height="12"/><rect x="176" y="92" width="12" height="12"/><rect x="164" y="104" width="12" height="12"/>
+      </g>
+      <g fill="#183823">
+        <path d="M58 26 h18 v10 h-8 v8 h-10 z"/><path d="M142 26 h-18 v10 h8 v8 h10 z"/>
+        <path d="M58 170 h18 v-10 h-8 v-8 h-10 z"/><path d="M142 170 h-18 v-10 h8 v-8 h10 z"/>
+        <rect x="58" y="56" width="12" height="12"/><rect x="66" y="64" width="12" height="12"/><rect x="74" y="72" width="12" height="12"/><rect x="82" y="80" width="12" height="12"/>
+        <rect x="106" y="104" width="12" height="12"/><rect x="114" y="112" width="12" height="12"/><rect x="122" y="120" width="12" height="12"/><rect x="130" y="128" width="12" height="12"/>
+        <rect x="130" y="56" width="12" height="12"/><rect x="122" y="64" width="12" height="12"/><rect x="114" y="72" width="12" height="12"/><rect x="106" y="80" width="12" height="12"/>
+        <rect x="82" y="104" width="12" height="12"/><rect x="74" y="112" width="12" height="12"/><rect x="66" y="120" width="12" height="12"/><rect x="58" y="128" width="12" height="12"/>
+      </g>
+      <g fill="#9E3A24">
+        <polygon points="100,82 78,60 78,42 90,42 90,50 110,50 110,42 122,42 122,60"/>
+        <polygon points="100,114 78,136 78,154 90,154 90,146 110,146 110,154 122,154 122,136"/>
+        <polygon points="84,98 62,76 44,76 44,88 52,88 52,108 44,108 44,120 62,120"/>
+        <polygon points="116,98 138,76 156,76 156,88 148,88 148,108 156,108 156,120 138,120"/>
+      </g>
+      <g fill="#F9F6F0">
+        <rect x="97" y="55" width="6" height="16"/><rect x="92" y="60" width="16" height="6"/>
+        <rect x="97" y="125" width="6" height="16"/><rect x="92" y="130" width="16" height="6"/>
+        <rect x="61" y="90" width="6" height="16"/><rect x="56" y="95" width="16" height="6"/>
+        <rect x="133" y="90" width="6" height="16"/><rect x="128" y="95" width="16" height="6"/>
+      </g>
+      <polygon points="100,80 118,98 100,116 82,98" fill="#183823"/>
+      <polygon points="100,84 114,98 100,112 86,98" fill="#D6A449"/>
+      <rect x="98" y="90" width="4" height="16" fill="#9E3A24"/><rect x="92" y="96" width="16" height="4" fill="#9E3A24"/>
+      <path d="M90 214 C65 214 42 198 30 170 C56 178 80 190 90 214 Z" fill="#183823"/>
+      <path d="M84 208 C66 202 52 192 42 179 C58 186 73 195 84 208 Z" fill="#D6A449"/>
+      <path d="M110 214 C135 214 158 198 170 170 C144 178 120 190 110 214 Z" fill="#183823"/>
+      <path d="M116 208 C134 202 148 192 158 179 C142 186 127 195 116 208 Z" fill="#D6A449"/>
+      <path d="M100 192 C106 201 109 208 109 213 C109 218.5 105 222 100 222 C95 222 91 218.5 91 213 C91 208 94 201 100 192 Z" fill="#C49238"/>
+    </symbol>
+
+    <symbol id="orn-tree" viewBox="0 0 120 120">
+      <rect x="57" y="20" width="6" height="82" fill="#183823"/>
+      <polygon points="44,102 76,102 68,88 52,88" fill="#9E3A24"/>
+      <path d="M60 76 L34 58 L42 52 L60 66 L78 52 L86 58 Z" fill="#183823"/>
+      <path d="M60 54 L38 38 L44 32 L60 44 L76 32 L82 38 Z" fill="#183823"/>
+      <polygon points="60,10 68,22 60,34 52,22" fill="#9E3A24"/>
+      <circle cx="34" cy="54" r="6" fill="#C49238"/><circle cx="86" cy="54" r="6" fill="#C49238"/>
+      <circle cx="38" cy="34" r="5" fill="#9E3A24"/><circle cx="82" cy="34" r="5" fill="#9E3A24"/>
+      <rect x="57" y="19" width="6" height="6" fill="#F9F6F0"/>
+    </symbol>
+
+    <symbol id="orn-berehynia" viewBox="0 0 120 120">
+      <polygon points="60,16 70,26 60,36 50,26" fill="#9E3A24"/>
+      <polygon points="60,36 82,76 38,76" fill="#183823"/>
+      <polygon points="60,76 86,104 34,104" fill="#9E3A24"/>
+      <path d="M50 48 L24 30 L28 24 L54 42 Z" fill="#C49238"/>
+      <path d="M70 48 L96 30 L92 24 L66 42 Z" fill="#C49238"/>
+      <polygon points="60,52 67,60 60,68 53,60" fill="#F9F6F0"/>
+      <rect x="56" y="84" width="8" height="8" fill="#C49238"/>
+    </symbol>
+
+    <symbol id="orn-ruza" viewBox="0 0 120 120">
+      <g fill="#9E3A24">
+        <polygon points="60,12 72,34 60,48 48,34"/>
+        <polygon points="60,108 72,86 60,72 48,86"/>
+        <polygon points="12,60 34,48 48,60 34,72"/>
+        <polygon points="108,60 86,48 72,60 86,72"/>
+      </g>
+      <g fill="#183823">
+        <polygon points="24,24 44,34 48,48 34,44"/>
+        <polygon points="96,24 86,44 72,48 76,34"/>
+        <polygon points="24,96 34,76 48,72 44,86"/>
+        <polygon points="96,96 76,86 72,72 86,76"/>
+      </g>
+      <circle cx="60" cy="60" r="12" fill="#C49238"/>
+      <circle cx="60" cy="60" r="5" fill="#F9F6F0"/>
+    </symbol>
+
+    <symbol id="orn-wave" viewBox="0 0 120 120">
+      <path d="M12 60 C22 30, 42 30, 52 60 C62 90, 82 90, 92 60 C98 42, 108 42, 112 54" fill="none" stroke="#183823" stroke-width="8" stroke-linecap="round"/>
+      <path d="M12 76 C22 46, 42 46, 52 76 C62 106, 82 106, 92 76" fill="none" stroke="#C49238" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="32" cy="40" r="5" fill="#9E3A24"/><circle cx="72" cy="80" r="5" fill="#9E3A24"/>
+      <circle cx="32" cy="84" r="4" fill="#183823"/><circle cx="72" cy="36" r="4" fill="#183823"/>
+    </symbol>
+
+    <symbol id="orn-trypillia" viewBox="0 0 120 120">
+      <path d="M60 60 m-4 0 a4,4 0 1,0 8,0 a10,10 0 1,0 -20,0 a18,18 0 1,0 36,0 a26,26 0 1,0 -52,0 a34,34 0 1,0 68,0" fill="none" stroke="#9E3A24" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="60" cy="60" r="48" fill="none" stroke="#183823" stroke-width="3" stroke-dasharray="8 6"/>
+      <circle cx="60" cy="60" r="5" fill="#C49238"/>
+    </symbol>
+  </svg>
+
+  <!-- ==================== ІНФОРМАЦІЙНА СТРІЧКА ПРО БЕЗПЕКОВУ СИТУАЦІЮ ==================== -->
+  <div class="bg-terracotta text-linen text-xs sm:text-sm py-2.5 px-4 border-b border-ochre/30">
+    <div class="max-w-7xl mx-auto flex items-center justify-center gap-2 text-center leading-snug">
+      <svg class="w-4 h-4 text-ochreLight flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+      </svg>
+      <span data-i18n="announcement"></span>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-linen/95 backdrop-blur-md border-b border-forest/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 group flex-shrink-0">
+        <div class="w-10 h-11 transition-transform duration-300 group-hover:scale-105">
+          <svg class="w-full h-full"><use href="#brand-logo"></use></svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-serif font-bold text-sm sm:text-base tracking-wide text-forest" data-i18n="brandName"></div>
+          <div class="text-[10px] sm:text-[11px] font-semibold tracking-[0.16em] text-terracotta uppercase" data-i18n="brandSub"></div>
+        </div>
+      </a>
+
+      <nav class="hidden xl:flex items-center gap-5 text-xs font-semibold text-ink/80">
+        <a href="#catalog" class="hover:text-forest transition-colors" data-i18n="navCatalog"></a>
+        <a href="#ornaments" class="hover:text-forest transition-colors" data-i18n="navOrnaments"></a>
+        <a href="#production" class="hover:text-forest transition-colors" data-i18n="navProduction"></a>
+        <a href="#gift-builder" class="hover:text-forest transition-colors" data-i18n="navGiftBox"></a>
+        <a href="#tag-3d" class="hover:text-forest transition-colors" data-i18n="navTag3d"></a>
+        <a href="#b2b" class="hover:text-forest transition-colors" data-i18n="navB2b"></a>
+        <a href="#reviews" class="hover:text-forest transition-colors" data-i18n="navReviews"></a>
+        <a href="#faq" class="hover:text-forest transition-colors" data-i18n="navFaq"></a>
+        <a href="#contacts" class="hover:text-forest transition-colors" data-i18n="navContacts"></a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <!-- Перемикач UA / EN -->
+        <div class="inline-flex rounded-full bg-craft p-0.5 border border-forest/15 text-xs font-bold">
+          <button id="lang-ua" type="button" onclick="setLanguage('uk')" class="px-2.5 py-1.5 rounded-full transition-all">UA</button>
+          <button id="lang-en" type="button" onclick="setLanguage('en')" class="px-2.5 py-1.5 rounded-full transition-all">EN</button>
+        </div>
+
+        <button type="button" onclick="openBookletModal()" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-forest/20 text-forest text-xs font-semibold hover:bg-craft transition-colors">
+          <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          <span data-i18n="btnBooklet"></span>
+        </button>
+
+        <button type="button" onclick="openFavDrawer()" class="relative p-2.5 rounded-full border border-forest/15 text-forest hover:bg-craft transition-colors" aria-label="Favorites">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          <span id="fav-badge" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 text-[10px] font-bold rounded-full bg-terracotta text-white flex items-center justify-center">0</span>
+        </button>
+
+        <button type="button" onclick="openCartDrawer()" class="relative inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-forest text-linen text-xs sm:text-sm font-semibold hover:bg-forestDark transition-colors shadow-soft">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span class="hidden sm:inline" data-i18n="btnCart"></span>
+          <span id="cart-badge" class="min-w-[20px] h-[20px] px-1 text-[11px] font-bold rounded-full bg-ochre text-white flex items-center justify-center">0</span>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" class="xl:hidden p-2 rounded-xl border border-forest/15 text-forest hover:bg-craft" aria-label="Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden xl:hidden bg-linen border-t border-forest/10 px-4 py-4 grid grid-cols-2 gap-2 shadow-lg text-sm font-medium">
+      <a href="#catalog" class="mobile-link px-3 py-2 rounded-xl hover:bg-craft" data-i18n="navCatalog"></a>
+      <a href="#ornaments" class="mobile-link px-3 py-2 rounded-xl hover:bg-craft" data-i18n="navOrnaments"></a>
+      <a href="#production" class="mobile-link px-3 py-2 rounded-xl hover:bg-craft" data-i18n="navProduction"></a>
+      <a href="#gift-builder" class="mobile-link px-3 py-2 rounded-xl hover:bg-craft" data-i18n="navGiftBox"></a>
+      <a href="#tag-3d" class="mobile-link px-3 py-2 rounded-xl hover:bg-craft" data-i18n="navTag3d"></a>
+      <a href="#b2b" class="mobile-link px-3 py-2 rounded-xl hover:bg-craft" data-i18n="navB2b"></a>
+      <a href="#reviews" class="mobile-link px-3 py-2 rounded-xl hover:bg-craft" data-i18n="navReviews"></a>
+      <a href="#faq" class="mobile-link px-3 py-2 rounded-xl hover:bg-craft" data-i18n="navFaq"></a>
+      <a href="#contacts" class="mobile-link px-3 py-2 rounded-xl hover:bg-craft" data-i18n="navContacts"></a>
+      <button type="button" onclick="openBookletModal()" class="mobile-link text-left px-3 py-2 rounded-xl text-terracotta font-semibold hover:bg-craft" data-i18n="btnBooklet"></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== HERO ==================== -->
+    <section class="relative overflow-hidden py-12 sm:py-18 lg:py-20">
+      <div class="pointer-events-none absolute -top-20 -right-20 w-80 h-80 rounded-full bg-ochre/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-20 -left-20 w-80 h-80 rounded-full bg-forest/10 blur-3xl"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-craft border border-ochre/30 text-forest text-xs font-semibold tracking-wide">
+              <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+              <span data-i18n="heroBadge"></span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[52px] font-bold text-forest leading-[1.12]" data-i18n="heroTitle"></h1>
+
+            <p class="text-base sm:text-lg text-ink/80 leading-relaxed max-w-xl" data-i18n="heroSubtitle"></p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#catalog" class="px-6 py-3.5 rounded-full bg-forest text-linen font-semibold text-sm hover:bg-forestDark transition-all shadow-soft" data-i18n="ctaCatalog"></a>
+              <a href="#gift-builder" class="px-6 py-3.5 rounded-full bg-terracotta text-linen font-semibold text-sm hover:bg-[#822d1a] transition-all shadow-soft" data-i18n="ctaGiftBox"></a>
+              <button type="button" onclick="openBookletModal()" class="px-5 py-3.5 rounded-full border-2 border-forest/20 text-forest font-semibold text-sm hover:bg-craft transition-all" data-i18n="ctaBooklet"></button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 pt-5 border-t border-forest/10 max-w-md">
+              <div>
+                <div class="font-serif text-2xl font-bold text-terracotta">20</div>
+                <div class="text-xs text-ink/70" data-i18n="statItems"></div>
+              </div>
+              <div>
+                <div class="font-serif text-2xl font-bold text-forest">100%</div>
+                <div class="text-xs text-ink/70" data-i18n="statEco"></div>
+              </div>
+              <div>
+                <div class="font-serif text-2xl font-bold text-ochre">-10%</div>
+                <div class="text-xs text-ink/70" data-i18n="statPromo"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="bg-craft/80 rounded-[2rem] p-6 sm:p-8 border border-forest/10 shadow-card">
+              <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-widest text-forest/60 mb-3">
+                <span data-i18n="showcaseLabel"></span>
+                <span class="text-terracotta">ETNO-STYLE</span>
+              </div>
+              <svg viewBox="0 0 540 370" class="w-full h-auto" role="img" aria-label="ETNO-STYLE Collection">
+                <ellipse cx="270" cy="342" rx="230" ry="16" fill="#183823" opacity="0.08"/>
+                <g transform="translate(24, 18)">
+                  <path d="M68 102 C68 24 156 24 156 102" fill="none" stroke="#E2D3BC" stroke-width="16" stroke-linecap="round"/>
+                  <rect x="26" y="94" width="172" height="214" rx="10" fill="#F9F6F0" stroke="#D1BEA0" stroke-width="2.5"/>
+                  <line x1="28" y1="116" x2="196" y2="116" stroke="#D1BEA0" stroke-width="1.5" stroke-dasharray="5 4"/>
+                  <use href="#brand-logo" x="54" y="132" width="116" height="134"/>
+                </g>
+                <g transform="translate(226, 134)">
+                  <polygon points="72,158 152,158 134,182 54,182" fill="#C4A074" stroke="#947248" stroke-width="2"/>
+                  <rect x="20" y="10" width="114" height="162" rx="10" transform="skewX(-7)" fill="#E6CCA7" stroke="#9E7B4F" stroke-width="2.5"/>
+                  <g transform="skewX(-7)"><use href="#brand-logo" x="36" y="28" width="82" height="96"/></g>
+                  <path d="M-4 154 L118 154 L110 180 L-12 180 Z" fill="#D5B486" stroke="#947248" stroke-width="2"/>
+                </g>
+                <g transform="translate(374, 150)">
+                  <path d="M22 140 Q10 85 18 40" stroke="#183823" stroke-width="2" fill="none"/>
+                  <circle cx="16" cy="48" r="4" fill="#7D5BA6"/><circle cx="22" cy="58" r="4" fill="#7D5BA6"/><circle cx="15" cy="68" r="4" fill="#7D5BA6"/>
+                  <rect x="24" y="84" width="116" height="96" rx="8" fill="#D7BC94" stroke="#9A784E" stroke-width="2.2"/>
+                  <line x1="82" y1="84" x2="82" y2="180" stroke="#9A784E" stroke-width="3"/>
+                  <line x1="24" y1="132" x2="140" y2="132" stroke="#9A784E" stroke-width="3"/>
+                  <path d="M82 20 C87 30 88 38 82 42 C76 38 77 30 82 20 Z" fill="#D99B38"/>
+                  <rect x="52" y="48" width="60" height="44" rx="8" fill="#9E3A24" stroke="#7A2812" stroke-width="2"/>
+                  <ellipse cx="82" cy="48" rx="30" ry="7" fill="#F9F6F0" stroke="#7A2812" stroke-width="1.5"/>
+                </g>
+              </svg>
+              <div class="mt-3 pt-3 border-t border-forest/10 flex flex-wrap items-center justify-between gap-2 text-xs text-ink/75">
+                <span data-i18n="showcaseCaption"></span>
+                <span class="font-semibold text-forest" data-i18n="showcasePickup"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== КАТАЛОГ + КАСТОМНИЙ РЕГУЛЯТОР ЦІНИ ==================== -->
+    <section id="catalog" class="py-16 bg-craft/45 border-y border-forest/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta" data-i18n="catalogTag"></span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-1" data-i18n="catalogTitle"></h2>
+          </div>
+          <div class="text-sm text-ink/70" id="catalog-count-wrap"></div>
+        </div>
+
+        <div id="category-tabs" class="flex flex-wrap gap-2 mb-5"></div>
+
+        <!-- Розширена панель фільтрів із переробленим регулятором ціни -->
+        <div class="bg-linen rounded-2xl p-4 sm:p-6 border border-forest/10 shadow-soft mb-8 space-y-4">
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-forest/70 mb-1.5" data-i18n="filterSearchLabel"></label>
+              <input id="filter-search" type="text" data-i18n-placeholder="phSearch" class="w-full px-3.5 py-2.5 rounded-xl bg-craft/40 border border-forest/15 text-sm focus:outline-none focus:border-forest focus:bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-forest/70 mb-1.5" data-i18n="filterAudienceLabel"></label>
+              <select id="filter-audience" class="w-full px-3 py-2.5 rounded-xl bg-craft/40 border border-forest/15 text-sm focus:outline-none focus:border-forest focus:bg-white"></select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-forest/70 mb-1.5" data-i18n="filterOrnamentLabel"></label>
+              <select id="filter-ornament" class="w-full px-3 py-2.5 rounded-xl bg-craft/40 border border-forest/15 text-sm focus:outline-none focus:border-forest focus:bg-white"></select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-forest/70 mb-1.5" data-i18n="filterSortLabel"></label>
+              <select id="filter-sort" class="w-full px-3 py-2.5 rounded-xl bg-craft/40 border border-forest/15 text-sm focus:outline-none focus:border-forest focus:bg-white"></select>
+            </div>
+          </div>
+
+          <!-- Окремий сучасний блок регулятора ціни з пресетами -->
+          <div class="pt-4 border-t border-forest/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex-1 max-w-md space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-forest/75" data-i18n="filterPriceLabel"></span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-terracotta/10 text-terracotta text-xs font-bold">
+                  <span>180 ₴ —</span>
+                  <span id="price-range-val">1000 ₴</span>
+                </span>
+              </div>
+              <input id="filter-price" type="range" min="180" max="1000" step="10" value="1000" class="custom-slider slider-light" />
+              <div class="flex justify-between text-[10px] font-medium text-ink/50">
+                <span>180 ₴</span><span>400 ₴</span><span>700 ₴</span><span>1000 ₴</span>
+              </div>
+            </div>
+
+            <!-- Швидкі пресети ціни -->
+            <div class="flex flex-wrap items-center gap-2">
+              <div id="price-presets" class="flex flex-wrap gap-1.5"></div>
+              <button type="button" onclick="resetFilters()" class="ml-1 text-xs font-semibold text-terracotta hover:underline px-2 py-1" data-i18n="btnResetFilters"></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ЕНЦИКЛОПЕДІЯ ОРНАМЕНТІВ ==================== -->
+    <section id="ornaments" class="py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta" data-i18n="ornTag"></span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-1" data-i18n="ornTitle"></h2>
+          <p class="mt-2 text-sm sm:text-base text-ink/75" data-i18n="ornSub"></p>
+        </div>
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div id="ornament-cards" class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-4"></div>
+          <div id="ornament-detail" class="lg:col-span-5 bg-craft/70 rounded-3xl p-6 sm:p-8 border border-forest/15 shadow-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ТЕХНОЛОГІЧНА ПОСЛІДОВНІСТЬ ==================== -->
+    <section id="production" class="py-16 bg-craft/45 border-y border-forest/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta" data-i18n="prodTag"></span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-1" data-i18n="prodTitle"></h2>
+          </div>
+          <div class="inline-flex rounded-full bg-linen p-1 border border-forest/15">
+            <button id="prod-tab-shopper" type="button" onclick="setProdTab('shopper')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-forest text-linen transition-all" data-i18n="prodTabShopper"></button>
+            <button id="prod-tab-stand" type="button" onclick="setProdTab('stand')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-forest hover:bg-craft transition-all" data-i18n="prodTabStand"></button>
+          </div>
+        </div>
+        <div id="production-steps" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== КОНСТРУКТОР ПОДАРУНКОВОГО НАБОРУ ==================== -->
+    <section id="gift-builder" class="py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta" data-i18n="giftTag"></span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-1" data-i18n="giftTitle"></h2>
+          <p class="mt-2 text-sm sm:text-base text-ink/75" data-i18n="giftSub"></p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start bg-craft/50 rounded-3xl p-6 sm:p-8 border border-forest/10">
+          <div class="lg:col-span-7 space-y-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-forest mb-1.5" data-i18n="giftStep1"></label>
+              <select id="gb-textile" class="w-full px-4 py-3 rounded-xl bg-linen border border-forest/15 text-sm focus:outline-none focus:border-forest"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-forest mb-1.5" data-i18n="giftStep2"></label>
+              <select id="gb-wood" class="w-full px-4 py-3 rounded-xl bg-linen border border-forest/15 text-sm focus:outline-none focus:border-forest"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-forest mb-1.5" data-i18n="giftStep3"></label>
+              <select id="gb-candle" class="w-full px-4 py-3 rounded-xl bg-linen border border-forest/15 text-sm focus:outline-none focus:border-forest"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-forest mb-1.5" data-i18n="giftNoteLabel"></label>
+              <input id="gb-note" type="text" maxlength="80" data-i18n-placeholder="phGiftNote" class="w-full px-4 py-3 rounded-xl bg-linen border border-forest/15 text-sm focus:outline-none focus:border-forest" />
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-linen rounded-2xl p-6 border border-forest/15 shadow-card space-y-4">
+            <div class="flex items-center justify-between border-b border-forest/10 pb-3">
+              <span class="font-serif font-bold text-lg text-forest" data-i18n="giftBoxSummary"></span>
+              <span class="px-2.5 py-1 rounded-full bg-terracotta text-linen text-xs font-bold">-10%</span>
+            </div>
+            <ul id="gb-summary-list" class="space-y-2 text-sm text-ink/85"></ul>
+            <div class="p-3 rounded-xl bg-craft/60 text-xs text-forest flex items-center gap-2">
+              <span>🌿</span>
+              <span data-i18n="giftBoxBonus"></span>
+            </div>
+            <div class="pt-3 border-t border-forest/10 flex items-baseline justify-between">
+              <span class="text-sm text-ink/60 line-through" id="gb-old-price">0 ₴</span>
+              <span class="font-serif text-3xl font-bold text-terracotta" id="gb-final-price">0 ₴</span>
+            </div>
+            <button type="button" onclick="addGiftBoxToCart()" class="w-full py-3.5 rounded-full bg-forest text-linen font-semibold text-sm hover:bg-forestDark transition-colors shadow-soft" data-i18n="btnAddGiftBox"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3D-КОНСТРУКТОР КРАФТОВОЇ БІРКИ ==================== -->
+    <section id="tag-3d" class="py-16 bg-craft/45 border-y border-forest/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta" data-i18n="tag3dBadge"></span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-1" data-i18n="tag3dTitle"></h2>
+          <p class="mt-2 text-sm sm:text-base text-ink/75" data-i18n="tag3dSub"></p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 bg-linen rounded-3xl p-6 sm:p-8 border border-forest/10 shadow-soft space-y-5">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-forest mb-1.5" data-i18n="tagOrnLabel"></label>
+              <select id="tag-ornament-select" class="w-full px-4 py-3 rounded-xl bg-craft/40 border border-forest/15 text-sm focus:outline-none focus:border-forest"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-forest mb-2" data-i18n="tagPaperLabel"></label>
+              <div class="grid grid-cols-3 gap-2.5">
+                <button type="button" onclick="setTagPaper('craft')" id="paper-btn-craft" class="py-2.5 px-3 rounded-xl border-2 border-forest bg-[#DEC8A4] text-xs font-bold text-ink" data-i18n="paperCraft"></button>
+                <button type="button" onclick="setTagPaper('linen')" id="paper-btn-linen" class="py-2.5 px-3 rounded-xl border-2 border-transparent bg-[#F3ECE0] text-xs font-bold text-ink" data-i18n="paperLinen"></button>
+                <button type="button" onclick="setTagPaper('cotton')" id="paper-btn-cotton" class="py-2.5 px-3 rounded-xl border-2 border-transparent bg-[#FCF9F2] text-xs font-bold text-ink" data-i18n="paperCotton"></button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-forest mb-1.5" data-i18n="tagNameLabel"></label>
+              <input id="tag-custom-text" type="text" maxlength="32" data-i18n-placeholder="phTagCustom" class="w-full px-4 py-3 rounded-xl bg-craft/40 border border-forest/15 text-sm focus:outline-none focus:border-forest" />
+            </div>
+            <button type="button" onclick="flipTag3D()" class="w-full py-3.5 rounded-full bg-terracotta text-linen font-semibold text-sm hover:bg-[#822d1a] transition-colors flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              <span data-i18n="btnFlipTag"></span>
+            </button>
+          </div>
+
+          <div class="lg:col-span-6 flex justify-center">
+            <div class="perspective-1000 w-72 sm:w-80 h-[420px] cursor-pointer" onclick="flipTag3D()">
+              <div id="tag-3d-inner" class="relative w-full h-full preserve-3d">
+                <div id="tag-front" class="paper-craft absolute inset-0 backface-hidden rounded-3xl p-6 border-2 border-[#B3936A] shadow-card flex flex-col items-center justify-between text-center">
+                  <div class="w-6 h-6 rounded-full bg-linen border-2 border-[#8C6B43] shadow-inner"></div>
+                  <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-forest/75" data-i18n="tagBrandTop"></div>
+                  <div id="tag-front-svg" class="w-36 h-36 flex items-center justify-center"></div>
+                  <div>
+                    <div id="tag-front-title" class="font-serif text-xl font-bold text-forest"></div>
+                    <div id="tag-front-custom" class="mt-2 px-3 py-1 rounded-lg bg-linen/70 text-xs font-semibold text-terracotta"></div>
+                  </div>
+                  <div class="text-[11px] text-forest/70 italic" data-i18n="tagClickHint"></div>
+                </div>
+
+                <div id="tag-back" class="paper-craft absolute inset-0 backface-hidden rotate-y-180 rounded-3xl p-6 border-2 border-[#B3936A] shadow-card flex flex-col justify-between text-left">
+                  <div class="w-6 h-6 rounded-full bg-linen border-2 border-[#8C6B43] mx-auto shadow-inner"></div>
+                  <div>
+                    <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-terracotta mb-2" data-i18n="tagBackHeader"></div>
+                    <h4 id="tag-back-title" class="font-serif text-xl font-bold text-forest mb-2"></h4>
+                    <p id="tag-back-desc" class="text-xs sm:text-sm text-ink/85 leading-relaxed"></p>
+                  </div>
+                  <div class="pt-3 border-t border-dashed border-forest/30 text-[11px] text-forest/80 flex justify-between">
+                    <span data-i18n="tagBackFooter"></span>
+                    <span>@etno_style_ua</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== B2B-КАЛЬКУЛЯТОР ІЗ КАСТОМНИМ ЗОЛОТИМ РЕГУЛЯТОРОМ ==================== -->
+    <section id="b2b" class="py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-forest text-linen rounded-[2rem] p-6 sm:p-10 shadow-card">
+          <div class="grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-5">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-ochreLight" data-i18n="b2bTag"></span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1" data-i18n="b2bTitle"></h2>
+              </div>
+
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-xs font-semibold text-linen/80 mb-1.5" data-i18n="b2bProductLabel"></label>
+                  <select id="b2b-type" class="w-full px-4 py-3 rounded-xl bg-forestDark border border-linen/20 text-linen text-sm focus:outline-none focus:border-ochreLight"></select>
+                </div>
+
+                <!-- Перероблений B2B регулятор тиражу -->
+                <div class="p-4 rounded-2xl bg-forestDark/70 border border-linen/10 space-y-3">
+                  <div class="flex justify-between items-center text-xs font-semibold">
+                    <span class="text-linen/80 uppercase tracking-wider" data-i18n="b2bQtyLabel"></span>
+                    <span id="b2b-qty-val" class="px-3 py-1 rounded-full bg-ochreLight/20 text-ochreLight font-bold text-sm">30</span>
+                  </div>
+                  <input id="b2b-qty" type="range" min="10" max="200" step="5" value="30" class="custom-slider slider-dark" />
+                  <!-- Клікабельні рівні знижок -->
+                  <div id="b2b-tiers" class="grid grid-cols-4 gap-2 pt-1"></div>
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-forestDark/80 border border-linen/15 cursor-pointer text-sm">
+                  <input id="b2b-logo" type="checkbox" class="w-4 h-4 accent-ochreLight" />
+                  <span data-i18n="b2bLogoOpt"></span>
+                </label>
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-forestDark/80 border border-linen/15 cursor-pointer text-sm">
+                  <input id="b2b-pack" type="checkbox" class="w-4 h-4 accent-ochreLight" checked />
+                  <span data-i18n="b2bPackOpt"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-linen text-ink rounded-2xl p-6 space-y-3.5">
+              <div class="flex justify-between text-sm">
+                <span class="text-ink/70" data-i18n="b2bUnitLabel"></span>
+                <strong id="b2b-unit-price" class="text-forest">0 ₴</strong>
+              </div>
+              <div class="flex justify-between text-sm">
+                <span class="text-ink/70" data-i18n="b2bDiscountLabel"></span>
+                <strong id="b2b-discount-pct" class="text-terracotta">10%</strong>
+              </div>
+              <div class="flex justify-between text-sm">
+                <span class="text-ink/70" data-i18n="b2bSavingsLabel"></span>
+                <strong id="b2b-savings" class="text-forest">0 ₴</strong>
+              </div>
+              <div class="flex justify-between text-sm">
+                <span class="text-ink/70" data-i18n="b2bLeadLabel"></span>
+                <strong id="b2b-lead-time" class="text-ink"></strong>
+              </div>
+              <div class="pt-3 border-t border-forest/15 flex items-baseline justify-between">
+                <span class="font-semibold text-sm" data-i18n="b2bTotalLabel"></span>
+                <span id="b2b-total-price" class="font-serif text-3xl font-bold text-forest">0 ₴</span>
+              </div>
+              <button type="button" onclick="submitB2BRequest()" class="w-full py-3.5 rounded-full bg-ochre text-white font-semibold text-sm hover:bg-[#a67a29] transition-colors" data-i18n="btnB2bSubmit"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ВІДГУКИ ==================== -->
+    <section id="reviews" class="py-16 bg-craft/45 border-y border-forest/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta" data-i18n="revTag"></span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-1" data-i18n="revTitle"></h2>
+        </div>
+
+        <div id="reviews-list" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10"></div>
+
+        <div class="max-w-2xl mx-auto bg-linen rounded-3xl p-6 sm:p-8 border border-forest/10 shadow-soft">
+          <h3 class="font-serif text-xl font-bold text-forest mb-4" data-i18n="revFormTitle"></h3>
+          <form id="review-form" class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <input id="rev-name" type="text" required data-i18n-placeholder="phRevName" class="px-4 py-2.5 rounded-xl bg-craft/40 border border-forest/15 text-sm focus:outline-none focus:border-forest" />
+              <input id="rev-role" type="text" required data-i18n-placeholder="phRevRole" class="px-4 py-2.5 rounded-xl bg-craft/40 border border-forest/15 text-sm focus:outline-none focus:border-forest" />
+            </div>
+            <div class="flex items-center gap-2 text-sm">
+              <span class="font-semibold text-forest" data-i18n="revRatingLabel"></span>
+              <div id="star-picker" class="flex gap-1 text-xl cursor-pointer"></div>
+            </div>
+            <textarea id="rev-text" rows="3" required data-i18n-placeholder="phRevText" class="w-full px-4 py-2.5 rounded-xl bg-craft/40 border border-forest/15 text-sm focus:outline-none focus:border-forest resize-none"></textarea>
+            <button type="submit" class="px-6 py-3 rounded-full bg-forest text-linen font-semibold text-sm hover:bg-forestDark transition-colors" data-i18n="btnRevSubmit"></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FAQ ==================== -->
+    <section id="faq" class="py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta" data-i18n="faqTag"></span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-1" data-i18n="faqTitle"></h2>
+        </div>
+
+        <div class="mb-6 p-4 sm:p-5 rounded-2xl bg-terracotta/10 border border-terracotta/30 flex items-start gap-3 text-sm text-ink">
+          <svg class="w-5 h-5 text-terracotta flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <p data-i18n="announcement"></p>
+        </div>
+
+        <div id="faq-accordion" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== КОНТАКТИ + РЕАЛІСТИЧНА ІНТЕРАКТИВНА МАПА ЗАПОРІЖЖЯ ==================== -->
+    <section id="contacts" class="py-16 bg-craft/55 border-t border-forest/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta" data-i18n="contactTag"></span>
+              <h2 class="font-serif text-3xl font-bold text-forest mt-1" data-i18n="contactTitle"></h2>
+            </div>
+
+            <div class="bg-linen rounded-2xl p-5 border border-forest/10 grid sm:grid-cols-2 gap-2.5 text-sm shadow-soft">
+              <p><strong class="text-forest" data-i18n="lblAddress"></strong> <span data-i18n="valAddress"></span></p>
+              <p><strong class="text-forest" data-i18n="lblHours"></strong> <span data-i18n="valHours"></span></p>
+              <p><strong class="text-forest" data-i18n="lblPhone"></strong> +380 (61) 214-88-70</p>
+              <p><strong class="text-forest">E-mail:</strong> info@etno-style.ua</p>
+              <p><strong class="text-forest" data-i18n="lblSocial"></strong> <span class="text-terracotta font-semibold">@etno_style_ua</span></p>
+            </div>
+
+            <!-- Блок інтерактивної карти Запоріжжя -->
+            <div class="bg-linen rounded-3xl p-4 sm:p-5 border border-forest/15 shadow-card space-y-3">
+              <!-- Панель керування картою -->
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="inline-flex rounded-full bg-craft p-0.5 border border-forest/10 text-xs font-semibold">
+                  <button id="map-mode-live" type="button" onclick="setMapMode('live')" class="px-3 py-1.5 rounded-full bg-forest text-linen transition-all" data-i18n="mapModeLive"></button>
+                  <button id="map-mode-svg" type="button" onclick="setMapMode('svg')" class="px-3 py-1.5 rounded-full text-forest hover:bg-linen/60 transition-all" data-i18n="mapModeSvg"></button>
+                </div>
+                <div id="map-focus-btns" class="flex flex-wrap gap-1.5 text-[11px] font-semibold">
+                  <button type="button" onclick="focusMap('workshop')" class="px-2.5 py-1.5 rounded-full bg-craft hover:bg-forest hover:text-linen text-forest transition-colors" data-i18n="mapFocusWorkshop"></button>
+                  <button type="button" onclick="focusMap('right')" class="px-2.5 py-1.5 rounded-full bg-terracotta/10 hover:bg-terracotta hover:text-linen text-terracotta transition-colors" data-i18n="mapFocusRight"></button>
+                  <button type="button" onclick="focusMap('city')" class="px-2.5 py-1.5 rounded-full bg-craft hover:bg-forest hover:text-linen text-forest transition-colors" data-i18n="mapFocusCity"></button>
+                </div>
+              </div>
+
+              <!-- Жива карта Leaflet -->
+              <div id="zp-leaflet-map" class="w-full h-[340px] sm:h-[380px] rounded-2xl overflow-hidden border border-forest/15 z-10"></div>
+
+              <!-- Географічно точна векторна схема доставки Запоріжжя -->
+              <div id="zp-svg-map" class="hidden w-full rounded-2xl overflow-hidden border border-forest/15 bg-[#EFEAE0]">
+                <svg viewBox="0 0 640 380" class="w-full h-auto block">
+                  <rect width="640" height="380" fill="#EFEAE0"/>
+                  <!-- Зона Правого берега (+1-3 дні) -->
+                  <path d="M0 0 L245 0 L225 75 L195 140 L180 220 L215 310 L235 380 L0 380 Z" fill="#9E3A24" opacity="0.09"/>
+                  <!-- Зона Лівого берега (швидка доставка) -->
+                  <path d="M300 95 L535 95 L535 335 L325 335 Z" fill="#183823" opacity="0.06"/>
+
+                  <!-- Дніпровське водосховище (вище ДніпроГЕС) -->
+                  <path d="M210 0 C225 32, 235 58, 245 72 L315 72 C310 45, 325 22, 345 0 Z" fill="#A9CDD8"/>
+                  <!-- Новий Дніпро (східне русло) та Старий Дніпро (західне русло) -->
+                  <path d="M245 72 C228 115, 198 150, 192 205 C188 255, 225 305, 245 380 L282 380 C268 320, 290 270, 305 225 C322 170, 315 115, 315 72 Z" fill="#B5D6E0"/>
+
+                  <!-- Острів Хортиця (реалістична грушоподібна форма) -->
+                  <path d="M258 92 C282 95, 294 135, 286 190 C280 232, 266 268, 250 282 C234 275, 218 240, 215 196 C212 145, 234 90, 258 92 Z" fill="#C2D4B2" stroke="#183823" stroke-width="1.4"/>
+                  <!-- Острів Байда -->
+                  <ellipse cx="204" cy="222" rx="6" ry="13" fill="#C2D4B2" stroke="#183823" stroke-width="1"/>
+                  <!-- Парк Дубовий Гай -->
+                  <ellipse cx="326" cy="295" rx="22" ry="16" fill="#B8CCA6" opacity="0.85"/>
+
+                  <!-- Мости: ДніпроГЕС, Арковий, Преображенського / Вантовий -->
+                  <line x1="238" y1="72" x2="322" y2="72" stroke="#5A635C" stroke-width="6"/>
+                  <line x1="205" y1="128" x2="235" y2="128" stroke="#5A635C" stroke-width="3.5"/>
+                  <line x1="196" y1="185" x2="318" y2="185" stroke="#5A635C" stroke-width="4"/>
+
+                  <!-- Набережна магістраль -->
+                  <path d="M318 85 C330 155, 318 225, 336 290 C350 330, 385 358, 420 380" fill="none" stroke="#8C998F" stroke-width="3"/>
+                  <!-- Проспект Соборний (від пл. Запорізької через центр і #70 до вокзалу Запоріжжя-1) -->
+                  <path d="M318 75 C355 115, 395 168, 418 232 C432 272, 444 325, 455 375" fill="none" stroke="#C49238" stroke-width="5" stroke-linecap="round"/>
+
+                  <!-- Райони та підписи (оновлюються JS при перемиканні UA/EN) -->
+                  <text id="svg-dniprohes" x="280" y="60" text-anchor="middle" fill="#183823" font-size="10" font-weight="700" font-family="Inter"></text>
+                  <text id="svg-khortytsia" x="252" y="180" text-anchor="middle" fill="#183823" font-size="10" font-weight="700" font-family="Inter"></text>
+                  <text id="svg-right-title" x="98" y="88" text-anchor="middle" fill="#9E3A24" font-size="13" font-weight="700" font-family="Inter"></text>
+                  <text id="svg-right-sub" x="98" y="106" text-anchor="middle" fill="#9E3A24" font-size="10" font-weight="600" font-family="Inter"></text>
+                  <text id="svg-baburka" x="95" y="255" text-anchor="middle" fill="#6B3B2E" font-size="11" font-weight="600" font-family="Inter"></text>
+                  <text id="svg-left-title" x="495" y="62" text-anchor="middle" fill="#183823" font-size="13" font-weight="700" font-family="Inter"></text>
+                  <text id="svg-voznes" x="435" y="150" text-anchor="middle" fill="#183823" font-size="11" font-weight="600" font-family="Inter"></text>
+                  <text id="svg-oleks" x="465" y="295" text-anchor="middle" fill="#183823" font-size="11" font-weight="600" font-family="Inter"></text>
+                  <text id="svg-dubovka" x="326" y="322" text-anchor="middle" fill="#183823" font-size="9" font-family="Inter"></text>
+                  <text id="svg-sobornyi" x="380" y="210" fill="#9E7324" font-size="10" font-weight="700" font-family="Inter" transform="rotate(64 380 210)"></text>
+
+                  <!-- Точка майстерні на просп. Соборному, 70 -->
+                  <g transform="translate(424, 250)">
+                    <circle cx="0" cy="0" r="16" fill="#9E3A24" opacity="0.22"/>
+                    <circle cx="0" cy="0" r="7" fill="#9E3A24" stroke="#F9F6F0" stroke-width="2.5"/>
+                    <rect x="14" y="-22" width="176" height="44" rx="10" fill="#183823"/>
+                    <text id="svg-pin-title" x="24" y="-4" fill="#F9F6F0" font-size="11" font-weight="700" font-family="Inter"></text>
+                    <text id="svg-pin-addr" x="24" y="12" fill="#EFE8DC" font-size="10" font-family="Inter"></text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Легенда карти -->
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs pt-1">
+                <div class="flex flex-wrap gap-3">
+                  <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-terracotta"></span><span data-i18n="mapLegWorkshop"></span></span>
+                  <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-forest/20 border border-forest"></span><span data-i18n="mapLegLeft"></span></span>
+                  <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-terracotta/25 border border-dashed border-terracotta"></span><span data-i18n="mapLegRight"></span></span>
+                </div>
+              </div>
+              <p class="text-xs text-terracotta font-medium" data-i18n="mapWarning"></p>
+            </div>
+          </div>
+
+          <!-- Форма індивідуального ескізу -->
+          <div class="lg:col-span-5 bg-linen rounded-3xl p-6 sm:p-8 border border-forest/10 shadow-card">
+            <h3 class="font-serif text-2xl font-bold text-forest mb-2" data-i18n="sketchTitle"></h3>
+            <p class="text-sm text-ink/75 mb-5" data-i18n="sketchSub"></p>
+            <form id="sketch-form" class="space-y-4">
+              <input id="sk-name" type="text" required data-i18n-placeholder="phSkName" class="w-full px-4 py-3 rounded-xl bg-craft/40 border border-forest/15 text-sm focus:outline-none focus:border-forest" />
+              <input id="sk-contact" type="text" required data-i18n-placeholder="phSkContact" class="w-full px-4 py-3 rounded-xl bg-craft/40 border border-forest/15 text-sm focus:outline-none focus:border-forest" />
+              <select id="sk-item" class="w-full px-4 py-3 rounded-xl bg-craft/40 border border-forest/15 text-sm focus:outline-none focus:border-forest"></select>
+              <textarea id="sk-desc" rows="4" required data-i18n-placeholder="phSkDesc" class="w-full px-4 py-3 rounded-xl bg-craft/40 border border-forest/15 text-sm focus:outline-none focus:border-forest resize-none"></textarea>
+              <button type="submit" class="w-full py-3.5 rounded-full bg-forest text-linen font-semibold text-sm hover:bg-forestDark transition-colors" data-i18n="btnSketchSubmit"></button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ФУТЕР ==================== -->
+  <footer class="bg-forest text-linen py-9">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-10 bg-linen rounded-lg p-1"><svg class="w-full h-full"><use href="#brand-logo"></use></svg></div>
+        <div>
+          <div class="font-serif font-bold text-sm tracking-wide" data-i18n="footerBrand"></div>
+          <div class="text-xs text-ochreLight" data-i18n="footerSlogan"></div>
+        </div>
+      </div>
+      <div class="text-xs text-linen/75 text-center sm:text-right" data-i18n="footerCopy"></div>
+    </div>
+  </footer>
+
+  <!-- ==================== МОДАЛКИ (ТОВАР, БУКЛЕТ, 2-Й ЕТАП, CHECKOUT, КОШИК, ОБРАНЕ) ==================== -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/60 backdrop-blur-sm">
+    <div class="bg-linen rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-forest/15 shadow-2xl animate-fade-up">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-forest/10">
+        <span id="pm-badge" class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-forest/10 text-forest"></span>
+        <button type="button" onclick="closeModal('product-modal')" class="p-1.5 rounded-full hover:bg-craft text-ink/70">✕</button>
+      </div>
+      <div class="p-6 grid sm:grid-cols-12 gap-6 items-center">
+        <div id="pm-svg" class="sm:col-span-5 bg-craft/60 rounded-2xl p-4 aspect-square flex items-center justify-center"></div>
+        <div class="sm:col-span-7 space-y-3.5">
+          <h3 id="pm-title" class="font-serif text-2xl font-bold text-forest"></h3>
+          <p id="pm-desc" class="text-sm text-ink/80"></p>
+          <div id="pm-specs" class="text-xs text-ink/70 space-y-1 bg-craft/40 p-3 rounded-xl"></div>
+          <div id="pm-orn-story" class="text-xs text-forest bg-forest/5 p-3 rounded-xl border border-forest/10"></div>
+
+          <div>
+            <label class="block text-xs font-bold text-forest mb-1" data-i18n="pmVariantLabel"></label>
+            <select id="pm-variant" class="w-full px-3 py-2 rounded-xl bg-craft/40 border border-forest/15 text-sm"></select>
+          </div>
+
+          <div id="pm-pers-wrap" class="space-y-2 pt-2 border-t border-forest/10">
+            <label class="flex items-center justify-between text-sm font-medium cursor-pointer">
+              <span class="flex items-center gap-2">
+                <input id="pm-pers-check" type="checkbox" class="w-4 h-4 accent-forest" onchange="updatePMPrice()" />
+                <span data-i18n="pmPersLabel"></span>
+              </span>
+              <span class="font-bold text-terracotta">+50 ₴</span>
+            </label>
+            <input id="pm-pers-text" type="text" maxlength="25" data-i18n-placeholder="phPersText" class="hidden w-full px-3 py-2 rounded-xl bg-white border border-forest/20 text-sm" />
+          </div>
+
+          <div class="flex items-center justify-between pt-3 border-t border-forest/10">
+            <div id="pm-price" class="font-serif text-2xl font-bold text-terracotta"></div>
+            <div class="flex gap-2">
+              <button id="pm-fav-btn" type="button" class="p-3 rounded-full border border-forest/20 text-forest hover:bg-craft">♡</button>
+              <button id="pm-action-btn" type="button" class="px-5 py-3 rounded-full bg-forest text-linen text-sm font-semibold hover:bg-forestDark"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="booklet-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/60 backdrop-blur-sm">
+    <div class="bg-linen rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-forest/15 shadow-2xl animate-fade-up p-6 sm:p-8 space-y-5">
+      <div class="flex items-center justify-between border-b border-forest/10 pb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-10"><svg class="w-full h-full"><use href="#brand-logo"></use></svg></div>
+          <div>
+            <h3 class="font-serif text-xl font-bold text-forest" data-i18n="bookletTitle"></h3>
+            <p class="text-xs text-terracotta font-semibold" data-i18n="bookletSub"></p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('booklet-modal')" class="p-1.5 rounded-full hover:bg-craft">✕</button>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-4 text-sm">
+        <div class="p-4 rounded-2xl bg-craft/50 space-y-2">
+          <h4 class="font-serif font-bold text-forest" data-i18n="bkMissionH"></h4>
+          <p class="text-ink/80 text-xs leading-relaxed" data-i18n="bkMissionP"></p>
+        </div>
+        <div class="p-4 rounded-2xl bg-craft/50 space-y-2">
+          <h4 class="font-serif font-bold text-forest" data-i18n="bkStageH"></h4>
+          <p class="text-ink/80 text-xs leading-relaxed" data-i18n="bkStageP"></p>
+        </div>
+      </div>
+      <div class="p-4 rounded-2xl bg-forest text-linen text-xs flex flex-wrap justify-between gap-2">
+        <span data-i18n="valAddress"></span>
+        <span data-i18n="valHours"></span>
+        <span>@etno_style_ua</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="notify-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/60 backdrop-blur-sm">
+    <div class="bg-linen rounded-3xl max-w-md w-full p-6 border border-forest/15 shadow-2xl animate-fade-up space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="font-serif text-xl font-bold text-forest" data-i18n="notifyTitle"></h3>
+        <button type="button" onclick="closeModal('notify-modal')" class="p-1.5 rounded-full hover:bg-craft">✕</button>
+      </div>
+      <p id="notify-item-name" class="text-sm text-terracotta font-semibold"></p>
+      <form id="notify-form" class="space-y-3">
+        <input id="notify-email" type="email" required placeholder="your@email.com" class="w-full px-4 py-3 rounded-xl bg-craft/40 border border-forest/15 text-sm focus:outline-none focus:border-forest" />
+        <button type="submit" class="w-full py-3 rounded-full bg-forest text-linen font-semibold text-sm hover:bg-forestDark" data-i18n="btnNotifySubmit"></button>
+      </form>
+    </div>
+  </div>
+
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden bg-ink/55 backdrop-blur-sm">
+    <div class="fixed top-0 right-0 h-full w-full max-w-md bg-linen shadow-2xl flex flex-col border-l border-forest/15">
+      <div class="px-6 py-4 border-b border-forest/10 flex items-center justify-between bg-craft/50">
+        <h3 class="font-serif text-xl font-bold text-forest" data-i18n="cartTitle"></h3>
+        <button type="button" onclick="closeModal('cart-drawer')" class="p-1.5 rounded-full hover:bg-craft">✕</button>
+      </div>
+      <div class="px-6 py-3 bg-craft/30 border-b border-forest/10 text-xs">
+        <div id="free-ship-text" class="font-medium text-forest mb-1.5"></div>
+        <div class="w-full h-2 rounded-full bg-craft overflow-hidden">
+          <div id="free-ship-bar" class="h-full bg-forest transition-all duration-300" style="width:0%"></div>
+        </div>
+      </div>
+      <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+      <div class="p-5 border-t border-forest/10 bg-craft/40 space-y-3">
+        <div class="flex gap-2">
+          <input id="promo-input" type="text" data-i18n-placeholder="phPromo" class="flex-1 px-3 py-2 rounded-xl bg-linen border border-forest/15 text-xs uppercase focus:outline-none focus:border-forest" />
+          <button type="button" onclick="applyPromo()" class="px-4 py-2 rounded-xl bg-ochre text-white text-xs font-semibold hover:bg-[#a67a29]" data-i18n="btnApplyPromo"></button>
+        </div>
+        <div id="promo-status" class="text-xs text-forest font-semibold hidden"></div>
+        <div class="flex justify-between items-baseline">
+          <span class="text-sm font-medium" data-i18n="cartTotalLabel"></span>
+          <span id="cart-total" class="font-serif text-2xl font-bold text-forest">0 ₴</span>
+        </div>
+        <button id="open-checkout-btn" type="button" onclick="openCheckoutModal()" class="w-full py-3.5 rounded-full bg-forest text-linen font-semibold text-sm hover:bg-forestDark disabled:opacity-40" data-i18n="btnCheckout"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="fav-drawer" class="fixed inset-0 z-50 hidden bg-ink/55 backdrop-blur-sm">
+    <div class="fixed top-0 right-0 h-full w-full max-w-md bg-linen shadow-2xl flex flex-col border-l border-forest/15">
+      <div class="px-6 py-4 border-b border-forest/10 flex items-center justify-between bg-craft/50">
+        <h3 class="font-serif text-xl font-bold text-forest" data-i18n="favTitle"></h3>
+        <button type="button" onclick="closeModal('fav-drawer')" class="p-1.5 rounded-full hover:bg-craft">✕</button>
+      </div>
+      <div id="fav-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+    </div>
+  </div>
+
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/60 backdrop-blur-sm">
+    <div class="bg-linen rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto border border-forest/15 shadow-2xl animate-fade-up p-6 sm:p-7">
+      <div class="flex justify-between items-center border-b border-forest/10 pb-3 mb-4">
+        <h3 class="font-serif text-2xl font-bold text-forest" data-i18n="checkoutTitle"></h3>
+        <button type="button" onclick="closeModal('checkout-modal')" class="p-1.5 rounded-full hover:bg-craft">✕</button>
+      </div>
+
+      <form id="checkout-form" class="space-y-4">
+        <input id="co-name" type="text" required data-i18n-placeholder="phCoName" class="w-full px-4 py-3 rounded-xl bg-craft/40 border border-forest/15 text-sm focus:outline-none focus:border-forest" />
+        <input id="co-phone" type="tel" required placeholder="+380 (XX) XXX-XX-XX" class="w-full px-4 py-3 rounded-xl bg-craft/40 border border-forest/15 text-sm focus:outline-none focus:border-forest" />
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-forest mb-1.5" data-i18n="coDeliveryLabel"></label>
+          <select id="co-delivery" onchange="checkDeliveryWarning()" class="w-full px-4 py-3 rounded-xl bg-craft/40 border border-forest/15 text-sm focus:outline-none focus:border-forest"></select>
+        </div>
+
+        <div id="co-security-warning" class="hidden p-3.5 rounded-xl bg-terracotta/15 border border-terracotta/40 text-xs text-ink leading-relaxed">
+          <strong class="text-terracotta" data-i18n="coWarnTitle"></strong>
+          <span data-i18n="coWarnText"></span>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-craft/50 flex justify-between items-center text-sm">
+          <span data-i18n="coSumLabel"></span>
+          <strong id="co-total" class="font-serif text-xl text-forest">0 ₴</strong>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-full bg-forest text-linen font-semibold text-sm hover:bg-forestDark" data-i18n="btnConfirmOrder"></button>
+      </form>
+
+      <div id="co-success" class="hidden text-center py-6 space-y-3">
+        <div class="w-14 h-14 rounded-full bg-forest/10 text-forest flex items-center justify-center mx-auto text-2xl">✓</div>
+        <h4 class="font-serif text-2xl font-bold text-forest" data-i18n="coDoneTitle"></h4>
+        <p class="text-sm text-ink/80"><span data-i18n="coOrderNumLabel"></span> <strong id="co-order-num" class="text-terracotta"></strong></p>
+        <p id="co-order-summary" class="text-xs text-ink/70"></p>
+        <button type="button" onclick="closeModal('checkout-modal')" class="px-6 py-2.5 rounded-full bg-forest text-linen text-sm font-semibold" data-i18n="btnBackShop"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-5 py-3 rounded-2xl bg-forest text-linen text-sm font-medium shadow-xl animate-fade-up">
+    <span class="text-ochreLight">✓</span>
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- Leaflet.js Script -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // ---------- 1. ПОВНИЙ СЛОВНИК ПЕРЕКЛАДІВ (UA / EN) ----------
+    const i18n = {
+      uk: {
+        pageTitle: "Український сувенір — Крафтовий бренд «ЕТНО-СТИЛЬ»",
+        announcement: "Увага: через безпекову ситуацію доставка на правий берег Запоріжжя та в інші міста України триватиме довше (орієнтовно +1–3 дні залежно від логістики). Самовивіз на просп. Соборному, 70 працює за графіком Пн–Пт 09:00–18:00.",
+        brandName: "УКРАЇНСЬКИЙ СУВЕНІР", brandSub: "ЕТНО-СТИЛЬ",
+        navCatalog: "Каталог", navOrnaments: "Орнаменти", navProduction: "Виробництво", navGiftBox: "Подарунковий набір", navTag3d: "Бірка 3D", navB2b: "B2B", navReviews: "Відгуки", navFaq: "FAQ", navContacts: "Контакти",
+        btnBooklet: "Буклет", btnCart: "Кошик",
+        heroBadge: "Майстерня сучасного етнодизайну • Еко-ф'южн",
+        heroTitle: "Зберігаємо традиції — створюємо сучасність!",
+        heroSubtitle: "УТП «Історія в кожній деталі»: сучасні практичні речі з автентичними українськими орнаментами та крафтовою біркою-історією у кожному виробі.",
+        ctaCatalog: "Перейти до каталогу", ctaGiftBox: "Зібрати подарунковий набір (-10%)", ctaBooklet: "Переглянути буклет",
+        statItems: "Авторських виробів", statEco: "Еко-матеріали", statPromo: "Промокод ETNO10",
+        showcaseLabel: "Вітрина колекції", showcaseCaption: "Шопер • Дерев'яна підставка • Крафт-бокс зі свічкою", showcasePickup: "м. Запоріжжя, просп. Соборний, 70",
+        catalogTag: "Асортимент майстерні", catalogTitle: "Каталог виробів",
+        filterSearchLabel: "Пошук", phSearch: "Шопер, свічка, підставка...",
+        filterAudienceLabel: "Призначення", filterOrnamentLabel: "Орнамент", filterPriceLabel: "Діапазон ціни", filterSortLabel: "Сортування", btnResetFilters: "Скинути фільтри",
+        ornTag: "УТП «Історія в кожній деталі»", ornTitle: "Енциклопедія орнаментів", ornSub: "Натисніть на символ, щоб дізнатися його походження та відфільтрувати вироби з цим орнаментом.",
+        prodTag: "Технологічна карта", prodTitle: "Як ми створюємо вироби", prodTabShopper: "Бавовняний шопер", prodTabStand: "Дерев'яна підставка",
+        giftTag: "Комбо-знижка -10%", giftTitle: "Конструктор подарункового набору", giftSub: "Оберіть 3 вироби у крафтову коробку з джутом і лавандою — знижка 10% застосується автоматично.",
+        giftStep1: "1. Етно-текстиль", giftStep2: "2. Дерев'яний декор", giftStep3: "3. Еко-свічка або аромадекор", giftNoteLabel: "Привітання на крафтовій листівці (безкоштовно)", phGiftNote: "З теплом із України!",
+        giftBoxSummary: "Ваш крафт-бокс", giftBoxBonus: "У комплекті: крафт-коробка, джутовий шпагат, гілочка лаванди та листівка.", btnAddGiftBox: "Додати набір у кошик",
+        tag3dBadge: "Інтерактивний 3D-перегляд", tag3dTitle: "3D-конструктор крафтової бірки", tag3dSub: "Створіть іменну бірку та переверніть її на 180°, щоб побачити міні-історію символу на звороті.",
+        tagOrnLabel: "Оберіть орнамент", tagPaperLabel: "Текстура паперу", paperCraft: "Крафт", paperLinen: "Теплий льон", paperCotton: "Бавовна",
+        tagNameLabel: "Ім'я отримувача або короткий напис", phTagCustom: "Для Олени з теплом", btnFlipTag: "Перевернути бірку на 180°", tagBrandTop: "ЕТНО-СТИЛЬ • УКРАЇНА", tagClickHint: "Натисніть, щоб перевернути ↻", tagBackHeader: "ІСТОРІЯ СИМВОЛУ", tagBackFooter: "Майстерня «Український сувенір»",
+        b2bTag: "Для компаній та партнерів", b2bTitle: "Калькулятор корпоративних замовлень", b2bProductLabel: "Тип виробів", b2bQtyLabel: "Тираж",
+        b2bLogoOpt: "Нанесення логотипу компанії (+35 ₴/шт.)", b2bPackOpt: "Індивідуальне крафт-пакування (+45 ₴/шт.)",
+        b2bUnitLabel: "Ціна за 1 шт.:", b2bDiscountLabel: "Оптова знижка:", b2bSavingsLabel: "Ваша економія:", b2bLeadLabel: "Орієнтовний термін:", b2bTotalLabel: "Загальна сума:", btnB2bSubmit: "Надіслати B2B-запит",
+        revTag: "Довіра клієнтів", revTitle: "Відгуки наших покупців", revFormTitle: "Залишити відгук", revRatingLabel: "Оцінка:", btnRevSubmit: "Опублікувати відгук",
+        phRevName: "Ваше ім'я", phRevRole: "Місто або роль (напр. Запоріжжя)", phRevText: "Поділіться враженнями від виробу...",
+        faqTag: "Доставка, оплата, догляд", faqTitle: "Часті запитання (FAQ)",
+        contactTag: "Майстерня у Запоріжжі", contactTitle: "Контакти та розташування", lblAddress: "Адреса:", valAddress: "м. Запоріжжя, просп. Соборний, 70 (Лівий берег)", lblHours: "Графік:", valHours: "Пн–Пт 09:00–18:00, Сб–Нд вихідні", lblPhone: "Телефон:", lblSocial: "Соцмережі:",
+        mapModeLive: "Жива карта", mapModeSvg: "Схема доставки", mapFocusWorkshop: "Майстерня (Соборний, 70)", mapFocusRight: "Правий берег (+1–3 дні)", mapFocusCity: "Огляд міста",
+        mapLegWorkshop: "Майстерня (самовивіз)", mapLegLeft: "Лівий берег (стандарт)", mapLegRight: "Правий берег (+1–3 дні)",
+        mapWarning: "* Через безпекову ситуацію доставка на правий берег Запоріжжя та в інші міста України триває довше (+1–3 дні).",
+        sketchTitle: "Замовити індивідуальний ескіз", sketchSub: "Опишіть вашу ідею орнаменту, ініціалів чи подарунка — ми підготуємо макет.", btnSketchSubmit: "Надіслати запит на ескіз",
+        phSkName: "Ваше ім'я", phSkContact: "Телефон / Telegram / Email", phSkDesc: "Опишіть бажаний орнамент, кольори або текст...",
+        footerBrand: "УКРАЇНСЬКИЙ СУВЕНІР • ЕТНО-СТИЛЬ", footerSlogan: "«Зберігаємо традиції — створюємо сучасність!»", footerCopy: "© 2026 м. Запоріжжя, просп. Соборний, 70 • info@etno-style.ua",
+        pmVariantLabel: "Варіант виконання:", pmPersLabel: "Персоналізація (ініціали / гравіювання)", phPersText: "Введіть ініціали або напис...",
+        bookletTitle: "Буклет та паспорт проєкту", bookletSub: "Майстерня «Український сувенір» • ЕТНО-СТИЛЬ", bkMissionH: "Місія та УТП", bkMissionP: "Популяризація української спадщини через практичні еко-речі щоденного вжитку. УТП «Історія в кожній деталі»: кожен виріб містить крафтову бірку з походженням орнаменту.",
+        bkStageH: "Етапи розвитку", bkStageP: "1-й етап: етно-текстиль, дерев'яний декор, соєві свічки. 2-й етап (скоро): еко-кераміка ручного формування та авторський розпис.",
+        notifyTitle: "Повідомити про запуск 2-го етапу", btnNotifySubmit: "Підписатися на сповіщення",
+        cartTitle: "Ваш кошик", phPromo: "Промокод (ETNO10)", btnApplyPromo: "Застосувати", cartTotalLabel: "Разом:", btnCheckout: "Оформити замовлення", favTitle: "Обрані вироби",
+        checkoutTitle: "Оформлення замовлення", phCoName: "ПІБ отримувача", coDeliveryLabel: "Спосіб доставки", coWarnTitle: "Зверніть увагу:", coWarnText: "через безпекову ситуацію доставка на правий берег Запоріжжя та в інші міста України триватиме довше (орієнтовно +1–3 дні залежно від логістики).",
+        coSumLabel: "До сплати:", btnConfirmOrder: "Підтвердити замовлення", coDoneTitle: "Замовлення підтверджено!", coOrderNumLabel: "Номер замовлення:", btnBackShop: "Повернутися на сайт",
+        btnAddToCart: "У кошик", btnNotify: "Повідомити про запуск", btnDetails: "Детальніше", btnShowOrnItems: "Показати вироби з цим орнаментом",
+        emptyCart: "Кошик порожній. Оберіть вироби в каталозі!", emptyFav: "Список обраного порожній.", freeShipDone: "🎉 Безкоштовна доставка активована!", freeShipLeft: "До безкоштовної доставки залишилось:"
+      },
+      en: {
+        pageTitle: "Ukrainian Souvenir — Craft Brand «ETNO-STYLE»",
+        announcement: "Please note: due to the security situation, delivery to the right bank of Zaporizhzhia and to other cities of Ukraine will take longer (approx. +1–3 days depending on logistics). Pickup at 70 Sobornyi Ave is open Mon–Fri 09:00–18:00.",
+        brandName: "UKRAINIAN SOUVENIR", brandSub: "ETNO-STYLE",
+        navCatalog: "Catalog", navOrnaments: "Ornaments", navProduction: "Craftsmanship", navGiftBox: "Gift Box", navTag3d: "3D Tag", navB2b: "B2B", navReviews: "Reviews", navFaq: "FAQ", navContacts: "Contacts",
+        btnBooklet: "Booklet", btnCart: "Cart",
+        heroBadge: "Modern Ethno-Design Workshop • Eco-Fusion",
+        heroTitle: "Preserving traditions — creating modernity!",
+        heroSubtitle: "USP 'A Story in Every Detail': practical eco-items with authentic Ukrainian ornaments and a craft story-tag on every piece.",
+        ctaCatalog: "Explore Catalog", ctaGiftBox: "Build a Gift Box (-10%)", ctaBooklet: "View Booklet",
+        statItems: "Crafted items", statEco: "Eco materials", statPromo: "Promo ETNO10",
+        showcaseLabel: "Collection Showcase", showcaseCaption: "Tote Bag • Wooden Stand • Craft Box with Candle", showcasePickup: "70 Sobornyi Ave, Zaporizhzhia",
+        catalogTag: "Workshop Assortment", catalogTitle: "Product Catalog",
+        filterSearchLabel: "Search", phSearch: "Tote bag, candle, stand...",
+        filterAudienceLabel: "Purpose", filterOrnamentLabel: "Ornament", filterPriceLabel: "Price Range", filterSortLabel: "Sort by", btnResetFilters: "Reset filters",
+        ornTag: "USP 'A Story in Every Detail'", ornTitle: "Ornament Encyclopedia", ornSub: "Click any symbol to learn its meaning and filter products featuring this ornament.",
+        prodTag: "Technological Map", prodTitle: "How We Craft Our Items", prodTabShopper: "Cotton Tote Bag", prodTabStand: "Wooden Phone Stand",
+        giftTag: "Combo Discount -10%", giftTitle: "Gift Box Builder", giftSub: "Pick 3 items for a craft box with jute twine and lavender — 10% discount applies automatically.",
+        giftStep1: "1. Ethno-Textile", giftStep2: "2. Wooden Decor", giftStep3: "3. Eco-Candle or Aroma", giftNoteLabel: "Greeting card message (free)", phGiftNote: "With warmth from Ukraine!",
+        giftBoxSummary: "Your Craft Box", giftBoxBonus: "Included: craft box, jute twine, dried lavender sprig & greeting card.", btnAddGiftBox: "Add Gift Box to Cart",
+        tag3dBadge: "Interactive 3D Preview", tag3dTitle: "3D Craft Tag Builder", tag3dSub: "Customize your personal tag and flip it 180° to read the symbol's mini-story on the back.",
+        tagOrnLabel: "Choose ornament", tagPaperLabel: "Paper texture", paperCraft: "Craft", paperLinen: "Warm Linen", paperCotton: "Cotton",
+        tagNameLabel: "Recipient name or short note", phTagCustom: "For Olena with warmth", btnFlipTag: "Flip Tag 180°", tagBrandTop: "ETNO-STYLE • UKRAINE", tagClickHint: "Click to flip ↻", tagBackHeader: "SYMBOL STORY", tagBackFooter: "Ukrainian Souvenir Workshop",
+        b2bTag: "For Companies & Partners", b2bTitle: "Corporate Order Calculator", b2bProductLabel: "Product type", b2bQtyLabel: "Quantity",
+        b2bLogoOpt: "Company logo branding (+35 ₴/pc)", b2bPackOpt: "Custom craft packaging (+45 ₴/pc)",
+        b2bUnitLabel: "Unit price:", b2bDiscountLabel: "Volume discount:", b2bSavingsLabel: "Your savings:", b2bLeadLabel: "Est. lead time:", b2bTotalLabel: "Total:", btnB2bSubmit: "Send B2B Inquiry",
+        revTag: "Customer Trust", revTitle: "Customer Reviews", revFormTitle: "Leave a Review", revRatingLabel: "Rating:", btnRevSubmit: "Publish Review",
+        phRevName: "Your name", phRevRole: "City or role (e.g. Zaporizhzhia)", phRevText: "Share your impressions of the item...",
+        faqTag: "Delivery, Payment & Care", faqTitle: "Frequently Asked Questions",
+        contactTag: "Zaporizhzhia Workshop", contactTitle: "Contacts & Location", lblAddress: "Address:", valAddress: "70 Sobornyi Ave, Zaporizhzhia (Left Bank)", lblHours: "Hours:", valHours: "Mon–Fri 09:00–18:00, Sat–Sun closed", lblPhone: "Phone:", lblSocial: "Social:",
+        mapModeLive: "Live Map", mapModeSvg: "Delivery Map", mapFocusWorkshop: "Workshop (70 Sobornyi)", mapFocusRight: "Right Bank (+1–3 days)", mapFocusCity: "City Overview",
+        mapLegWorkshop: "Workshop (pickup)", mapLegLeft: "Left Bank (standard)", mapLegRight: "Right Bank (+1–3 days)",
+        mapWarning: "* Due to the security situation, delivery to the right bank of Zaporizhzhia and other cities takes longer (+1–3 days).",
+        sketchTitle: "Request a Custom Sketch", sketchSub: "Describe your ornament idea, initials or gift — we will prepare a mockup.", btnSketchSubmit: "Send Sketch Request",
+        phSkName: "Your name", phSkContact: "Phone / Telegram / Email", phSkDesc: "Describe your desired ornament, colors or text...",
+        footerBrand: "UKRAINIAN SOUVENIR • ETNO-STYLE", footerSlogan: "'Preserving traditions — creating modernity!'", footerCopy: "© 2026 70 Sobornyi Ave, Zaporizhzhia • info@etno-style.ua",
+        pmVariantLabel: "Variant:", pmPersLabel: "Personalization (initials / engraving)", phPersText: "Enter initials or short text...",
+        bookletTitle: "Workshop Booklet & Passport", bookletSub: "Ukrainian Souvenir Workshop • ETNO-STYLE", bkMissionH: "Mission & USP", bkMissionP: "Promoting Ukrainian cultural heritage through practical everyday eco-items. Every product includes a craft tag telling the story of its ornament.",
+        bkStageH: "Development Stages", bkStageP: "Stage 1: ethno-textile, wooden decor, soy candles. Stage 2 (coming soon): handmade eco-ceramics with author painting.",
+        notifyTitle: "Notify on Stage 2 Launch", btnNotifySubmit: "Subscribe for Launch",
+        cartTitle: "Your Cart", phPromo: "Promo code (ETNO10)", btnApplyPromo: "Apply", cartTotalLabel: "Total:", btnCheckout: "Checkout", favTitle: "Favorites",
+        checkoutTitle: "Checkout", phCoName: "Recipient full name", coDeliveryLabel: "Delivery method", coWarnTitle: "Please note:", coWarnText: "due to the security situation, delivery to the right bank of Zaporizhzhia and to other cities of Ukraine will take longer (approx. +1–3 days depending on logistics).",
+        coSumLabel: "Total to pay:", btnConfirmOrder: "Confirm Order", coDoneTitle: "Order Confirmed!", coOrderNumLabel: "Order number:", btnBackShop: "Back to Store",
+        btnAddToCart: "Add to Cart", btnNotify: "Notify on Launch", btnDetails: "Details", btnShowOrnItems: "Show items with this ornament",
+        emptyCart: "Your cart is empty. Pick something from the catalog!", emptyFav: "No favorites yet.", freeShipDone: "🎉 Free shipping unlocked!", freeShipLeft: "Add for free shipping:"
+      }
+    };
+
+    // ---------- 2. ДАНІ: 6 ОРНАМЕНТІВ, 20 ТОВАРІВ, ВИРОБНИЦТВО, FAQ, ВІДГУКИ ----------
+    const ornaments = [
+      { id: 'alatyr', svg: '#brand-logo', uk: { name: 'Алатир (Зірка-оберіг)', origin: 'Давньослов’янська традиція', region: 'Вся Україна', desc: 'Восьмипроменева зірка гармонії Всесвіту. Оберігає дім, дарує внутрішню рівновагу та світлий шлях.' }, en: { name: 'Alatyr (Guardian Star)', origin: 'Ancient Slavic tradition', region: 'All Ukraine', desc: 'Eight-pointed star of universal harmony. Protects the home and brings inner balance.' } },
+      { id: 'tree', svg: '#orn-tree', uk: { name: 'Дерево життя', origin: 'Космогонічний символ', region: 'Наддніпрянщина, Полісся', desc: 'Поєднує минуле, теперішнє й майбутнє. Символ роду, безперервного розвитку та життєвої сили.' }, en: { name: 'Tree of Life', origin: 'Cosmogonic symbol', region: 'Dnipro & Polissia', desc: 'Connects past, present, and future. Symbol of family roots, growth, and vitality.' } },
+      { id: 'berehynia', svg: '#orn-berehynia', uk: { name: 'Берегиня', origin: 'Оберіг материнства й дому', region: 'Поділля, Центральна Україна', desc: 'Жіночий символ захисту, тепла, добробуту та збереження сімейного вогнища.' }, en: { name: 'Berehynia', origin: 'Home & Motherhood Charm', region: 'Podillia, Central Ukraine', desc: 'Feminine guardian symbol of warmth, prosperity, and family protection.' } },
+      { id: 'ruza', svg: '#orn-ruza', uk: { name: 'Ружа', origin: 'Солярний квітковий знак', region: 'Степова Україна, Галичина', desc: 'Символ сонця, краси, любові та нескінченного оновлення природи.' }, en: { name: 'Ruzha (Star Rose)', origin: 'Solar floral sign', region: 'Steppe Ukraine, Galicia', desc: 'Symbol of the sun, beauty, love, and eternal renewal of nature.' } },
+      { id: 'wave', svg: '#orn-wave', uk: { name: 'Безконечник (Хвиля)', origin: 'Знак води та часу', region: 'Запоріжжя, Причорномор’я', desc: 'Неперервна хвиля символізує плинність Дніпра, життєву енергію та захист від негараздів.' }, en: { name: 'Dnipro Wave', origin: 'Sign of Water & Time', region: 'Zaporizhzhia, South', desc: 'Endless wave symbolizing the Dnipro flow, vitality, and protection.' } },
+      { id: 'trypillia', svg: '#orn-trypillia', uk: { name: 'Трипільська спіраль', origin: 'Трипільська культура (IV тис. до н.е.)', region: 'Правобережжя України', desc: 'Знак циклічності часу, родючості землі та мудрості давніх майстрів гончарства.' }, en: { name: 'Trypillia Spiral', origin: 'Trypillia Culture (4th mil. BC)', region: 'Right-Bank Ukraine', desc: 'Sign of cyclical time, earth fertility, and ancient pottery wisdom.' } }
+    ];
+
+    const products = [
+      { id: 't1', cat: 'textile', price: 420, orn: 'alatyr', aud: ['daily', 'tourist'], pop: 10, isNew: false, svgType: 'shopper', uk: { name: 'Бавовняний шопер «Алатир»', desc: 'Щільна двохнитка, авторський принт + ручна вишивка нитками муліне.', mat: '100% бавовна (двохнитка), муліне', size: '38×42 см', vars: ['Натуральний екрю', 'Графітовий'] }, en: { name: 'Cotton Tote «Alatyr»', desc: 'Heavy cotton, author print + hand-stitched mouline embroidery.', mat: '100% cotton, mouline thread', size: '38×42 cm', vars: ['Natural Ecru', 'Graphite'] } },
+      { id: 't2', cat: 'textile', price: 450, orn: 'tree', aud: ['daily', 'gift'], pop: 9, isNew: true, svgType: 'shopper', uk: { name: 'Бавовняний шопер «Дерево життя»', desc: 'Еко-шопер із символом роду та посиленими ручками на щодень.', mat: 'Бавовна 240 г/м², вишивка', size: '38×42 см', vars: ['Натуральний екрю', 'Оливковий'] }, en: { name: 'Cotton Tote «Tree of Life»', desc: 'Eco-tote with family tree motif and reinforced everyday handles.', mat: 'Cotton 240 gsm, embroidery', size: '38×42 cm', vars: ['Natural Ecru', 'Olive'] } },
+      { id: 't3', cat: 'textile', price: 430, orn: 'ruza', aud: ['tourist', 'daily'], pop: 8, isNew: false, svgType: 'shopper', uk: { name: 'Бавовняний шопер «Степова ружа»', desc: 'Солярний орнамент у теракотово-охристій палітрі.', mat: 'Бавовна двохнитка, муліне', size: '38×42 см', vars: ['Натуральний екрю'] }, en: { name: 'Cotton Tote «Steppe Ruzha»', desc: 'Solar ornament in warm terracotta and ochre palette.', mat: 'Cotton, mouline', size: '38×42 cm', vars: ['Natural Ecru'] } },
+      { id: 't4', cat: 'textile', price: 310, orn: 'berehynia', aud: ['daily', 'gift'], pop: 7, isNew: true, svgType: 'pouch', uk: { name: 'Еко-косметичка «Берегиня»', desc: 'Лляна косметичка на блискавці з вишитим акцентом.', mat: 'Натуральний льон, бавовняна підкладка', size: '20×14 см', vars: ['Льон натуральний', 'Теракота'] }, en: { name: 'Eco-Pouch «Berehynia»', desc: 'Zippered linen pouch with hand-embroidered accent.', mat: 'Natural linen, cotton lining', size: '20×14 cm', vars: ['Natural Linen', 'Terracotta'] } },
+      { id: 't5', cat: 'textile', price: 360, orn: 'wave', aud: ['tourist', 'daily'], pop: 6, isNew: false, svgType: 'scarf', uk: { name: 'Лляна хустинка-бандана «Безконечник»', desc: 'Легка стильна бандана з хвильовим орнаментом Дніпра.', mat: '100% пом’якшений льон', size: '55×55 см', vars: ['Кремова', 'Хвойна'] }, en: { name: 'Linen Bandana «Dnipro Wave»', desc: 'Light stylish bandana with Dnipro wave ornament.', mat: '100% softened linen', size: '55×55 cm', vars: ['Cream', 'Forest'] } },
+
+      { id: 'w1', cat: 'wood', price: 240, orn: 'alatyr', aud: ['tourist', 'corporate'], pop: 10, isNew: false, svgType: 'stand', uk: { name: 'Дерев’яна підставка під телефон «Алатир»', desc: 'Березова фанера, лазерне різання та фірмовий орнамент.', mat: 'Фанера 4 мм, еко-лак', size: '16×9 см', vars: ['Натуральне дерево', 'Горіх'] }, en: { name: 'Wooden Phone Stand «Alatyr»', desc: 'Birch plywood, laser-cut with signature ornament.', mat: '4mm plywood, eco-finish', size: '16×9 cm', vars: ['Natural Wood', 'Walnut'] } },
+      { id: 'w2', cat: 'wood', price: 380, orn: 'tree', aud: ['daily', 'corporate'], pop: 7, isNew: true, svgType: 'stand', uk: { name: 'Підставка під планшет «Дерево життя»', desc: 'Збільшена стійка підставка для планшета або книги.', mat: 'Березова фанера 6 мм', size: '22×15 см', vars: ['Натуральне дерево'] }, en: { name: 'Tablet Stand «Tree of Life»', desc: 'Sturdy larger stand for tablets or books.', mat: '6mm birch plywood', size: '22×15 cm', vars: ['Natural Wood'] } },
+      { id: 'w3', cat: 'wood', price: 320, orn: 'ruza', aud: ['gift', 'daily'], pop: 8, isNew: false, svgType: 'coasters', uk: { name: 'Набір підставок під гаряче «Ружа» (4 шт.)', desc: 'Чотири дерев’яні костери з лазерним гравіюванням.', mat: 'Фанера, лляна олія', size: '10×10 см (4 шт.)', vars: ['Натуральне дерево'] }, en: { name: 'Coasters Set «Ruzha» (4 pcs)', desc: 'Four laser-engraved wooden coasters.', mat: 'Plywood, linseed oil', size: '10×10 cm (4 pcs)', vars: ['Natural Wood'] } },
+      { id: 'w4', cat: 'wood', price: 540, orn: 'berehynia', aud: ['gift', 'daily'], pop: 8, isNew: false, svgType: 'board', uk: { name: 'Кухонна дошка «Хліб-сіль»', desc: 'Масив дуба/ясена з витонченим гравіюванням і просоченням олією.', mat: 'Дуб / ясен, мінеральна олія', size: '30×18 см', vars: ['Дуб', 'Ясен'] }, en: { name: 'Cutting Board «Bread & Salt»', desc: 'Solid oak/ash board with engraving and oil finish.', mat: 'Oak / ash, food-safe oil', size: '30×18 cm', vars: ['Oak', 'Ash'] } },
+      { id: 'w5', cat: 'wood', price: 690, orn: 'alatyr', aud: ['gift', 'corporate'], pop: 6, isNew: true, svgType: 'panel', uk: { name: 'Настінне панно «Вісім променів»', desc: 'Об’ємний геометричний декор для сучасного інтер’єру.', mat: 'Багатошарова фанера, еко-фарби', size: '35×35 см', vars: ['Фірмова палітра'] }, en: { name: 'Wall Panel «Eight Rays»', desc: 'Layered geometric decor for modern interiors.', mat: 'Layered plywood, eco-paints', size: '35×35 cm', vars: ['Brand Palette'] } },
+
+      { id: 'c1', cat: 'candles', price: 340, orn: 'wave', aud: ['gift', 'daily'], pop: 9, isNew: false, svgType: 'candle', uk: { name: 'Соєва свічка «Степові трави»', desc: 'Натуральний соєвий віск у глиняному горщику з ароматом чебрецю й полину.', mat: 'Соєвий віск, глина, ефірні олії', size: '200 мл (35 год)', vars: ['Степові трави'] }, en: { name: 'Soy Candle «Steppe Herbs»', desc: 'Natural soy wax in clay pot with thyme and wormwood notes.', mat: 'Soy wax, clay, essential oils', size: '200 ml (35h)', vars: ['Steppe Herbs'] } },
+      { id: 'c2', cat: 'candles', price: 360, orn: 'tree', aud: ['gift', 'tourist'], pop: 8, isNew: true, svgType: 'candle', uk: { name: 'Соєва свічка «Карпатська хвоя»', desc: 'Свіжий аромат смереки, кедра та гірського моху.', mat: 'Соєвий віск, дерев’яний гніт', size: '200 мл (35 год)', vars: ['Карпатська хвоя'] }, en: { name: 'Soy Candle «Carpathian Pine»', desc: 'Fresh scent of spruce, cedar, and mountain moss.', mat: 'Soy wax, wood wick', size: '200 ml (35h)', vars: ['Carpathian Pine'] } },
+      { id: 'c3', cat: 'candles', price: 350, orn: 'ruza', aud: ['gift', 'daily'], pop: 8, isNew: false, svgType: 'candle', uk: { name: 'Соєва свічка «Лавандовий вечір»', desc: 'Заспокійливий аромат української лаванди та меду.', mat: 'Соєвий віск, глина', size: '200 мл (35 год)', vars: ['Лаванда та мед'] }, en: { name: 'Soy Candle «Lavender Evening»', desc: 'Calming scent of Ukrainian lavender and honey.', mat: 'Soy wax, clay pot', size: '200 ml (35h)', vars: ['Lavender & Honey'] } },
+      { id: 'c4', cat: 'candles', price: 180, orn: 'berehynia', aud: ['tourist', 'gift'], pop: 7, isNew: false, svgType: 'sachet', uk: { name: 'Аромасаше з травами «Український луг»', desc: 'Лляний мішечок із сухоцвітами лаванди, м’яти та меліси.', mat: 'Льон, натуральні трави', size: '12×9 см', vars: ['Лаванда + м’ята'] }, en: { name: 'Herb Sachet «Ukrainian Meadow»', desc: 'Linen pouch filled with dried lavender, mint, and melissa.', mat: 'Linen, dried herbs', size: '12×9 cm', vars: ['Lavender & Mint'] } },
+
+      { id: 's1', cat: 'sets', price: 620, orn: 'ruza', aud: ['gift'], pop: 9, isNew: false, svgType: 'box', uk: { name: 'Набір «Теплий дім»', desc: 'Соєва свічка + 4 підставки під гаряче + крафт-листівка.', mat: 'Крафт-бокс, джут, лаванда', size: '24×24×10 см', vars: ['Степові трави', 'Лаванда'] }, en: { name: 'Gift Set «Warm Home»', desc: 'Soy candle + 4 wooden coasters + craft greeting card.', mat: 'Craft box, jute, lavender', size: '24×24×10 cm', vars: ['Steppe Herbs', 'Lavender'] } },
+      { id: 's2', cat: 'sets', price: 630, orn: 'alatyr', aud: ['tourist', 'gift'], pop: 10, isNew: true, svgType: 'box', uk: { name: 'Набір «Гостям України»', desc: 'Бавовняний шопер + дерев’яна підставка + крафт-бокс із біркою.', mat: 'Бавовна, фанера, крафт', size: '26×22×8 см', vars: ['Алатир'] }, en: { name: 'Gift Set «Guests of Ukraine»', desc: 'Cotton tote + wooden phone stand + craft box with story tag.', mat: 'Cotton, plywood, craft', size: '26×22×8 cm', vars: ['Alatyr'] } },
+      { id: 's3', cat: 'sets', price: 950, orn: 'alatyr', aud: ['corporate', 'gift'], pop: 9, isNew: false, svgType: 'box', uk: { name: 'Корпоративний сет «ЕТНО-СТИЛЬ»', desc: 'Шопер + підставка під телефон + соєва свічка у преміум-пакуванні.', mat: 'Повний еко-комплект', size: '30×25×11 см', vars: ['Стандартний', 'З логотипом'] }, en: { name: 'Corporate Set «ETNO-STYLE»', desc: 'Tote bag + phone stand + soy candle in premium craft box.', mat: 'Full eco-kit', size: '30×25×11 cm', vars: ['Standard', 'With Logo'] } },
+
+      { id: 'k1', cat: 'ceramics', price: 480, orn: 'trypillia', aud: ['daily', 'gift'], pop: 8, isNew: true, comingSoon: true, svgType: 'cup', uk: { name: 'Глиняна чашка «Трипільська спіраль»', desc: 'Еко-кераміка ручного формування з авторським розписом (2-й етап).', mat: 'Натуральна глина, глазур', size: '320 мл', vars: ['Теракота + крем'] }, en: { name: 'Clay Mug «Trypillia Spiral»', desc: 'Handmade eco-ceramics with author painting (Stage 2).', mat: 'Natural clay, glaze', size: '320 ml', vars: ['Terracotta & Cream'] } },
+      { id: 'k2', cat: 'ceramics', price: 390, orn: 'berehynia', aud: ['gift', 'daily'], pop: 7, isNew: true, comingSoon: true, svgType: 'dish', uk: { name: 'Керамічна підставка під прикраси «Берегиня»', desc: 'Мінімалістична тарілочка для каблучок і сережок (2-й етап).', mat: 'Глина, матова глазур', size: 'Ø 11 см', vars: ['Кремова'] }, en: { name: 'Jewelry Dish «Berehynia»', desc: 'Minimalist ceramic tray for rings and earrings (Stage 2).', mat: 'Clay, matte glaze', size: 'Ø 11 cm', vars: ['Cream'] } },
+      { id: 'k3', cat: 'ceramics', price: 560, orn: 'trypillia', aud: ['gift'], pop: 7, isNew: true, comingSoon: true, svgType: 'lamp', uk: { name: 'Аромалампа «Земля і вогонь»', desc: 'Глиняна аромалампа з різьбленими візерунками (2-й етап).', mat: 'Шамотна глина', size: '12×9 см', vars: ['Натуральна глина'] }, en: { name: 'Aroma Lamp «Earth & Fire»', desc: 'Clay aroma diffuser lamp with carved motifs (Stage 2).', mat: 'Chamotte clay', size: '12×9 cm', vars: ['Natural Clay'] } }
+    ];
+
+    function getProductSVG(p) {
+      const ornSym = ornaments.find(o => o.id === p.orn)?.svg || '#brand-logo';
+      const shapes = {
+        shopper: `<svg viewBox="0 0 180 180" class="w-full h-full"><path d="M60 58 C60 18 120 18 120 58" fill="none" stroke="#DCCAB0" stroke-width="11" stroke-linecap="round"/><rect x="36" y="54" width="108" height="110" rx="8" fill="#F9F6F0" stroke="#CBB696" stroke-width="2"/><use href="${ornSym}" x="56" y="72" width="68" height="76"/></svg>`,
+        pouch: `<svg viewBox="0 0 180 180" class="w-full h-full"><rect x="26" y="52" width="128" height="86" rx="12" fill="#EFE8DC" stroke="#B89F7D" stroke-width="2.5"/><line x1="26" y1="68" x2="154" y2="68" stroke="#183823" stroke-width="2" stroke-dasharray="4 3"/><circle cx="144" cy="68" r="5" fill="#C49238"/><use href="${ornSym}" x="62" y="76" width="56" height="56"/></svg>`,
+        scarf: `<svg viewBox="0 0 180 180" class="w-full h-full"><polygon points="90,26 156,90 90,154 24,90" fill="#F9F6F0" stroke="#183823" stroke-width="2.5"/><polygon points="90,38 144,90 90,142 36,90" fill="none" stroke="#C49238" stroke-width="1.5" stroke-dasharray="4 3"/><use href="${ornSym}" x="60" y="60" width="60" height="60"/></svg>`,
+        stand: `<svg viewBox="0 0 180 180" class="w-full h-full"><polygon points="84,136 146,136 132,154 70,154" fill="#C4A074" stroke="#947248" stroke-width="2"/><rect x="52" y="28" width="84" height="118" rx="8" transform="skewX(-7)" fill="#E6CCA7" stroke="#9E7B4F" stroke-width="2"/><g transform="skewX(-7)"><use href="${ornSym}" x="64" y="44" width="60" height="68"/></g><path d="M32 134 L122 134 L116 154 L26 154 Z" fill="#D5B486" stroke="#947248" stroke-width="2"/></svg>`,
+        coasters: `<svg viewBox="0 0 180 180" class="w-full h-full"><rect x="46" y="34" width="96" height="96" rx="12" fill="#D5B486" stroke="#947248" stroke-width="2"/><rect x="34" y="46" width="96" height="96" rx="12" fill="#E6CCA7" stroke="#947248" stroke-width="2"/><use href="${ornSym}" x="50" y="62" width="64" height="64"/></svg>`,
+        board: `<svg viewBox="0 0 180 180" class="w-full h-full"><path d="M78 24 C78 18 102 18 102 24 L102 44 L128 44 C135 44 140 49 140 56 L140 150 C140 157 135 162 128 162 L52 162 C45 162 40 157 40 150 L40 56 C40 49 45 44 52 44 L78 44 Z" fill="#DFC197" stroke="#9E7B4F" stroke-width="2"/><circle cx="90" cy="31" r="4" fill="#F9F6F0"/><use href="${ornSym}" x="58" y="66" width="64" height="72"/></svg>`,
+        panel: `<svg viewBox="0 0 180 180" class="w-full h-full"><rect x="26" y="26" width="128" height="128" rx="10" fill="#183823" stroke="#C49238" stroke-width="4"/><rect x="36" y="36" width="108" height="108" rx="6" fill="#F9F6F0"/><use href="${ornSym}" x="48" y="44" width="84" height="92"/></svg>`,
+        candle: `<svg viewBox="0 0 180 180" class="w-full h-full"><path d="M90 32 C96 44 97 52 90 58 C83 52 84 44 90 32 Z" fill="#D59A38"/><line x1="90" y1="58" x2="90" y2="72" stroke="#1F2421" stroke-width="2"/><path d="M50 74 L130 74 L124 146 C123 154 112 158 90 158 C68 158 57 154 56 146 Z" fill="#9E3A24" stroke="#7A2812" stroke-width="2"/><ellipse cx="90" cy="74" rx="40" ry="9" fill="#F9F6F0" stroke="#7A2812" stroke-width="1.5"/><use href="${ornSym}" x="68" y="92" width="44" height="48"/></svg>`,
+        sachet: `<svg viewBox="0 0 180 180" class="w-full h-full"><path d="M62 44 L118 44 L132 146 C132 154 124 158 90 158 C56 158 48 154 48 146 Z" fill="#EFE8DC" stroke="#B89F7D" stroke-width="2.5"/><path d="M56 58 Q90 66 124 58" fill="none" stroke="#9E3A24" stroke-width="4"/><use href="${ornSym}" x="64" y="76" width="52" height="56"/></svg>`,
+        box: `<svg viewBox="0 0 180 180" class="w-full h-full"><rect x="30" y="42" width="120" height="104" rx="10" fill="#D7BC94" stroke="#9A784E" stroke-width="2.5"/><line x1="90" y1="42" x2="90" y2="146" stroke="#9A784E" stroke-width="4"/><line x1="30" y1="94" x2="150" y2="94" stroke="#9A784E" stroke-width="4"/><use href="${ornSym}" x="66" y="66" width="48" height="56"/></svg>`,
+        cup: `<svg viewBox="0 0 180 180" class="w-full h-full"><path d="M124 72 C150 72 152 120 122 122" fill="none" stroke="#C59876" stroke-width="10" stroke-linecap="round"/><path d="M46 58 L126 58 L120 136 C118 148 106 154 86 154 C66 154 54 148 52 136 Z" fill="#E8D8C3" stroke="#A67A5B" stroke-width="2.5"/><use href="${ornSym}" x="62" y="78" width="48" height="52"/></svg>`,
+        dish: `<svg viewBox="0 0 180 180" class="w-full h-full"><ellipse cx="90" cy="96" rx="62" ry="44" fill="#E8D8C3" stroke="#A67A5B" stroke-width="2.5"/><ellipse cx="90" cy="96" rx="48" ry="32" fill="#F9F6F0" stroke="#D5C0A5" stroke-width="1.5"/><use href="${ornSym}" x="66" y="72" width="48" height="48"/></svg>`,
+        lamp: `<svg viewBox="0 0 180 180" class="w-full h-full"><path d="M58 58 L122 58 L116 146 L64 146 Z" fill="#C68663" stroke="#8C5336" stroke-width="2.5"/><ellipse cx="90" cy="58" rx="32" ry="9" fill="#F9F6F0" stroke="#8C5336" stroke-width="2"/><circle cx="90" cy="116" r="14" fill="#D99B38"/><use href="${ornSym}" x="72" y="70" width="36" height="36"/></svg>`
+      };
+      return shapes[p.svgType] || shapes.shopper;
+    }
+
+    const productionData = {
+      shopper: {
+        uk: [
+          { n: '01', t: 'Розкрій тканини', d: 'Підготовка щільної бавовни (двохнитки), розкрій деталей 38×42 см та ручок.', m: 'Двохнитка, ножиці, лінійка', time: '25 хв' },
+          { n: '02', t: 'Зшивання основи', d: 'Обробка швів оверлоком, підгин верху та надійне закріплення ручок.', m: 'Швейна машина, бавовняні нитки', time: '40 хв' },
+          { n: '03', t: 'Нанесення принта', d: 'Термоперенос або трафаретний друк геометричної основи орнаменту.', m: 'Еко-фарби по текстилю, прес', time: '20 хв' },
+          { n: '04', t: 'Ручна вишивка', d: 'Додавання об’ємних акцентів хрестиком нитками муліне вручну.', m: 'П’яльця, голка, муліне', time: '90 хв' },
+          { n: '05', t: 'Контроль і пакування', d: 'Прасування, перевірка швів, кріплення крафтової бірки з історією.', m: 'Крафт-папір, джут, бірка', time: '15 хв' }
+        ],
+        en: [
+          { n: '01', t: 'Fabric Cutting', d: 'Preparing heavy cotton, cutting 38×42 cm body panels and straps.', m: 'Heavy cotton, shears, ruler', time: '25 min' },
+          { n: '02', t: 'Sewing Base', d: 'Overlocking seams, top hemming, and reinforcing handles.', m: 'Sewing machine, cotton thread', time: '40 min' },
+          { n: '03', t: 'Ornament Print', d: 'Eco-friendly textile printing of the geometric base pattern.', m: 'Eco textile inks, heat press', time: '20 min' },
+          { n: '04', t: 'Hand Embroidery', d: 'Adding textured cross-stitch accents with mouline threads.', m: 'Hoop, needle, mouline', time: '90 min' },
+          { n: '05', t: 'QC & Packaging', d: 'Steam ironing, seam inspection, attaching the craft story-tag.', m: 'Craft wrap, jute, story tag', time: '15 min' }
+        ]
+      },
+      stand: {
+        uk: [
+          { n: '01', t: 'Векторний макет', d: 'Підготовка креслення під кут нахилу 65° та адаптація орнаменту.', m: 'Векторний редактор, фанера 4 мм', time: '15 хв' },
+          { n: '02', t: 'Лазерне різання', d: 'Вирізання деталей основи й упору з високою точністю пазів.', m: 'Лазерний верстат ЧПУ', time: '10 хв' },
+          { n: '03', t: 'Шліфування', d: 'Очищення країв від нагару та ручне шліфування до ідеальної гладкості.', m: 'Шліфувальний папір Р240–Р400', time: '20 хв' },
+          { n: '04', t: 'Оздоблення й захист', d: 'Нанесення орнаменту та покриття натуральною лляною олією.', m: 'Еко-фарби, лляна олія', time: '30 хв' },
+          { n: '05', t: 'Складання і бірка', d: 'Тестова збірка, пакування у крафт-конверт із біркою-історією.', m: 'Крафт-конверт, бірка', time: '10 хв' }
+        ],
+        en: [
+          { n: '01', t: 'Vector Blueprint', d: 'Preparing 65° tilt drawing and adapting the ornament.', m: 'Vector software, 4mm plywood', time: '15 min' },
+          { n: '02', t: 'Laser Cutting', d: 'Precision cutting of base and support slots.', m: 'CNC laser cutter', time: '10 min' },
+          { n: '03', t: 'Sanding', d: 'Cleaning edges and hand-sanding to smooth finish.', m: 'Sandpaper P240–P400', time: '20 min' },
+          { n: '04', t: 'Decor & Oiling', d: 'Applying ornament and protective natural linseed oil.', m: 'Eco-paints, linseed oil', time: '30 min' },
+          { n: '05', t: 'Assembly & Tag', d: 'Fit check, packing into craft sleeve with story-tag.', m: 'Craft sleeve, story tag', time: '10 min' }
+        ]
+      }
+    };
+
+    const faqData = {
+      uk: [
+        { q: 'Як відбувається доставка по Запоріжжю та Україні?', a: 'Самовивіз із майстерні на лівому березі (м. Запоріжжя, просп. Соборний, 70) працює Пн–Пт 09:00–18:00. Зверніть увагу: через безпекову ситуацію доставка кур’єром на правий берег Запоріжжя та відправлення Новою Поштою / Укрпоштою в інші міста України триватимуть довше (орієнтовно +1–3 дні залежно від логістики). Від 1000 ₴ доставка безкоштовна.' },
+        { q: 'Які доступні способи оплати?', a: 'Оплата при отриманні (накладений платіж), переказ на рахунок ФОП, а для корпоративних клієнтів — безготівковий розрахунок із повним пакетом документів.' },
+        { q: 'Як доглядати за бавовняним шопером із ручною вишивкою?', a: 'Рекомендуємо делікатне ручне прання у прохолодній воді (до 30°C) без відбілювачів. Прасувати з виворітного боку, щоб зберегти яскравість принта та об’єм ниток муліне.' },
+        { q: 'Як доглядати за дерев’яними підставками та кухонними дошками?', a: 'Протирайте сухою або злегка вологою серветкою. Не замочуйте у воді й не мийте в посудомийній машині. Кухонні дошки раз на 2–3 місяці оновлюйте краплею мінеральної або лляної олії.' },
+        { q: 'Чи можна замовити власний ескіз і коли вийде еко-кераміка?', a: 'Так! Ви можете додати ініціали чи гравіювання (+50 ₴) прямо в картці товару або залишити заявку в розділі «Контакти». Лінійка еко-кераміки (2-й етап проєкту) готується до запуску — підпишіться на сповіщення у каталозі.' }
+      ],
+      en: [
+        { q: 'How does delivery in Zaporizhzhia and Ukraine work?', a: 'Pickup at our left-bank workshop (70 Sobornyi Ave, Zaporizhzhia) is open Mon–Fri 09:00–18:00. Please note: due to the security situation, delivery to the right bank of Zaporizhzhia and to other cities of Ukraine via Nova Poshta / Ukrposhta will take longer (approx. +1–3 days). Free shipping over 1000 ₴.' },
+        { q: 'What payment methods are available?', a: 'Cash on delivery, bank transfer to sole proprietor account, and invoiced wire transfer for B2B corporate clients.' },
+        { q: 'How to care for a hand-embroidered cotton tote bag?', a: 'Gentle hand wash in cool water (up to 30°C) without bleach. Iron inside-out to preserve the print and mouline embroidery.' },
+        { q: 'How to care for wooden stands and cutting boards?', a: 'Wipe with a dry or slightly damp cloth. Do not soak or put in a dishwasher. Refresh cutting boards with linseed oil every 2–3 months.' },
+        { q: 'Can I order a custom sketch & when is eco-ceramics launching?', a: 'Yes! Add initials/engraving (+50 ₴) in any product card or use the Custom Sketch form. Stage 2 eco-ceramics is launching soon — click "Notify on Launch" in the catalog.' }
+      ]
+    };
+
+    // Повністю двомовні відгуки
+    const defaultReviews = [
+      { rating: 5, uk: { name: 'Марія К.', role: 'Запоріжжя • Молодь', text: 'Шопер «Алатир» неймовірний! Щільна тканина, ручна вишивка виглядає дуже стильно, а крафтова бірка з історією символу — просто любов.' }, en: { name: 'Mariia K.', role: 'Zaporizhzhia • Local', text: 'The «Alatyr» tote bag is amazing! Heavy cotton, hand embroidery looks super stylish, and the craft story-tag is pure love.' } },
+      { rating: 5, uk: { name: 'Девід М.', role: 'Турист • Польща', text: 'Купив набір «Гостям України». Легкий, автентичний, а бірка з історією орнаменту зробила його найкращим сувеніром із подорожі.' }, en: { name: 'David M.', role: 'Tourist • Poland', text: 'Bought the «Guests of Ukraine» gift set. Lightweight, authentic, and the ornament story tag made it the best souvenir.' } },
+      { rating: 5, uk: { name: 'Олександр В.', role: 'IT-компанія • B2B', text: 'Замовляли 40 корпоративних наборів із нашим логотипом. Усе приїхало охайно запакованим, колеги в захваті від еко-стилю.' }, en: { name: 'Oleksandr V.', role: 'IT Company • B2B', text: 'Ordered 40 corporate sets with our company logo. Everything arrived neatly packed, and our team loved the eco-style.' } },
+      { rating: 5, uk: { name: 'Ірина С.', role: 'Дніпро • Подарунок', text: 'Свічка «Степові трави» пахне справжнім літом! Дуже приємно, що чесно попередили про терміни доставки.' }, en: { name: 'Iryna S.', role: 'Dnipro • Gift', text: 'The «Steppe Herbs» candle smells like real summer! Really appreciated the honest notice about delivery timelines.' } }
+    ];
+
+    // ---------- 3. СТАН ДОДАТКА ----------
+    let lang = localStorage.getItem('es_lang') || 'uk';
+    let cart = JSON.parse(localStorage.getItem('es_cart') || '[]');
+    let favs = JSON.parse(localStorage.getItem('es_favs') || '[]');
+    let userReviews = JSON.parse(localStorage.getItem('es_user_reviews') || '[]');
+    let activeCat = 'all';
+    let activeOrnId = 'alatyr';
+    let activeProdTab = 'shopper';
+    let promoApplied = false;
+    let activeModalProd = null;
+    let tagPaper = 'craft';
+    let tagFlipped = false;
+    let reviewRating = 5;
+    let mapMode = 'live';
+    let leafletMap = null;
+    let workshopMarker = null;
+    let rightBankPoly = null;
+    let leftBankPoly = null;
+    let khortytsiaMarker = null;
+    let dniprohesMarker = null;
+
+    function saveState() {
+      localStorage.setItem('es_lang', lang);
+      localStorage.setItem('es_cart', JSON.stringify(cart));
+      localStorage.setItem('es_favs', JSON.stringify(favs));
+      localStorage.setItem('es_user_reviews', JSON.stringify(userReviews));
+    }
+
+    function t(key) { return (i18n[lang] && i18n[lang][key]) || key; }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      el.classList.remove('hidden'); el.classList.add('flex');
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => { el.classList.add('hidden'); el.classList.remove('flex'); }, 2600);
+    }
+
+    // ---------- 4. ОНОВЛЕННЯ ПРОГРЕСУ КАСТОМНИХ РЕГУЛЯТОРІВ ----------
+    function updateSliderFill(el, activeColor, inactiveColor) {
+      const min = Number(el.min);
+      const max = Number(el.max);
+      const val = Number(el.value);
+      const pct = ((val - min) / (max - min)) * 100;
+      el.style.background = `linear-gradient(to right, ${activeColor} 0%, ${activeColor} ${pct}%, ${inactiveColor} ${pct}%, ${inactiveColor} 100%)`;
+    }
+
+    // ---------- 5. ПЕРЕМИКАЧ МОВИ (100% ПОВНИЙ ПЕРЕКЛАД UA / EN) ----------
+    window.setLanguage = function (newLang) {
+      lang = newLang;
+      document.documentElement.lang = lang;
+      document.title = t('pageTitle');
+      saveState();
+
+      document.getElementById('lang-ua').className = lang === 'uk' ? 'px-2.5 py-1.5 rounded-full bg-forest text-linen transition-all' : 'px-2.5 py-1.5 rounded-full text-forest hover:bg-linen/60 transition-all';
+      document.getElementById('lang-en').className = lang === 'en' ? 'px-2.5 py-1.5 rounded-full bg-forest text-linen transition-all' : 'px-2.5 py-1.5 rounded-full text-forest hover:bg-linen/60 transition-all';
+
+      // Тексти
+      document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+      // Плейсхолдери інпутів
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+
+      populateFilterSelects();
+      renderPricePresets();
+      renderCategoryTabs();
+      renderCatalog();
+      renderOrnaments();
+      renderProduction();
+      populateGiftBuilder();
+      populateTag3D();
+      populateB2B();
+      renderReviews();
+      renderFAQ();
+      populateSketchSelect();
+      updateSVGMapLabels();
+      updateLeafletPopups();
+      renderCart();
+      renderFavs();
+      populateCheckoutDelivery();
+    };
+
+    // ---------- 6. КАТАЛОГ, ФІЛЬТРИ ТА ПРЕСЕТИ ЦІНИ ----------
+    function renderPricePresets() {
+      const cur = Number(document.getElementById('filter-price').value);
+      const presets = lang === 'uk'
+        ? [[350, 'До 350 ₴'], [650, 'До 650 ₴'], [1000, 'Усі ціни']]
+        : [[350, 'Under 350 ₴'], [650, 'Under 650 ₴'], [1000, 'All prices']];
+      document.getElementById('price-presets').innerHTML = presets.map(([v, label]) => `
+        <button type="button" onclick="setPricePreset(${v})" class="px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${cur === v ? 'bg-terracotta text-linen shadow-soft' : 'bg-craft text-forest hover:bg-forest/10'}">${label}</button>
+      `).join('');
+    }
+
+    window.setPricePreset = function (val) {
+      const slider = document.getElementById('filter-price');
+      slider.value = val;
+      document.getElementById('price-range-val').textContent = val + ' ₴';
+      updateSliderFill(slider, '#9E3A24', '#E2D9C8');
+      renderPricePresets();
+      renderCatalog();
+    };
+
+    function populateFilterSelects() {
+      const audSel = document.getElementById('filter-audience');
+      const prevAud = audSel.value || 'all';
+      const audOpts = lang === 'uk'
+        ? [['all', 'Усі'], ['tourist', 'Туристам'], ['daily', 'На щодень'], ['corporate', 'Корпоративним'], ['gift', 'Подарунок']]
+        : [['all', 'All'], ['tourist', 'For Tourists'], ['daily', 'Everyday'], ['corporate', 'Corporate'], ['gift', 'Gift']];
+      audSel.innerHTML = audOpts.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+      audSel.value = prevAud;
+
+      const ornSel = document.getElementById('filter-ornament');
+      const prevOrn = ornSel.value || 'all';
+      ornSel.innerHTML = `<option value="all">${lang === 'uk' ? 'Усі орнаменти' : 'All ornaments'}</option>` +
+        ornaments.map(o => `<option value="${o.id}">${o[lang].name}</option>`).join('');
+      ornSel.value = prevOrn;
+
+      const sortSel = document.getElementById('filter-sort');
+      const prevSort = sortSel.value || 'pop';
+      const sortOpts = lang === 'uk'
+        ? [['pop', 'Популярні'], ['asc', 'Від дешевших'], ['desc', 'Від дорожчих'], ['new', 'Спочатку новинки']]
+        : [['pop', 'Popular'], ['asc', 'Price: Low to High'], ['desc', 'Price: High to Low'], ['new', 'Newest first']];
+      sortSel.innerHTML = sortOpts.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+      sortSel.value = prevSort;
+    }
+
+    function renderCategoryTabs() {
+      const cats = [
+        { id: 'all', uk: 'Усі', en: 'All' },
+        { id: 'textile', uk: 'Етно-текстиль', en: 'Ethno-Textile' },
+        { id: 'wood', uk: 'Дерев’яний декор', en: 'Wooden Decor' },
+        { id: 'candles', uk: 'Еко-свічки', en: 'Eco-Candles' },
+        { id: 'sets', uk: 'Подарункові набори', en: 'Gift Sets' },
+        { id: 'ceramics', uk: 'Еко-кераміка (2-й етап)', en: 'Eco-Ceramics (Stage 2)' }
+      ];
+      document.getElementById('category-tabs').innerHTML = cats.map(c => {
+        const cnt = c.id === 'all' ? products.length : products.filter(p => p.cat === c.id).length;
+        const active = activeCat === c.id;
+        return `<button type="button" onclick="setCategory('${c.id}')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all ${active ? 'bg-forest text-linen shadow-soft' : 'bg-linen text-forest border border-forest/15 hover:bg-craft'}">${c[lang]} <span class="opacity-70">(${cnt})</span></button>`;
+      }).join('');
+    }
+
+    window.setCategory = function (id) { activeCat = id; renderCategoryTabs(); renderCatalog(); };
+
+    window.resetFilters = function () {
+      activeCat = 'all';
+      document.getElementById('filter-search').value = '';
+      document.getElementById('filter-audience').value = 'all';
+      document.getElementById('filter-ornament').value = 'all';
+      document.getElementById('filter-sort').value = 'pop';
+      setPricePreset(1000);
+      renderCategoryTabs();
+    };
+
+    function renderCatalog() {
+      const q = document.getElementById('filter-search').value.trim().toLowerCase();
+      const aud = document.getElementById('filter-audience').value;
+      const orn = document.getElementById('filter-ornament').value;
+      const maxP = Number(document.getElementById('filter-price').value);
+      const sort = document.getElementById('filter-sort').value;
+
+      let list = products.filter(p => {
+        if (activeCat !== 'all' && p.cat !== activeCat) return false;
+        if (aud !== 'all' && !p.aud.includes(aud)) return false;
+        if (orn !== 'all' && p.orn !== orn) return false;
+        if (p.price > maxP) return false;
+        if (q && !(p[lang].name.toLowerCase().includes(q) || p[lang].desc.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      if (sort === 'asc') list.sort((a, b) => a.price - b.price);
+      else if (sort === 'desc') list.sort((a, b) => b.price - a.price);
+      else if (sort === 'new') list.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+      else list.sort((a, b) => b.pop - a.pop);
+
+      document.getElementById('catalog-count-wrap').innerHTML = lang === 'uk'
+        ? `Показано <strong class="text-forest">${list.length}</strong> з ${products.length} товарів`
+        : `Showing <strong class="text-forest">${list.length}</strong> of ${products.length} items`;
+
+      const grid = document.getElementById('products-grid');
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-ink/60">${lang === 'uk' ? 'За обраними фільтрами товарів не знайдено.' : 'No items match your filters.'}</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const isFav = favs.includes(p.id);
+        const ornObj = ornaments.find(o => o.id === p.orn);
+        return `
+          <article class="bg-linen rounded-3xl border border-forest/10 overflow-hidden shadow-soft hover:shadow-card transition-all flex flex-col">
+            <div class="relative bg-craft/55 p-5 aspect-[4/3] flex items-center justify-center cursor-pointer" onclick="openProductModal('${p.id}')">
+              ${p.comingSoon ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-ochre text-white text-[10px] font-bold uppercase">${lang === 'uk' ? '2-й етап • Скоро' : 'Stage 2 • Soon'}</span>` : (p.isNew ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-terracotta text-white text-[10px] font-bold uppercase">${lang === 'uk' ? 'Новинка' : 'New'}</span>` : '')}
+              <button type="button" onclick="event.stopPropagation(); toggleFav('${p.id}')" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-linen/90 flex items-center justify-center text-sm ${isFav ? 'text-terracotta' : 'text-ink/40 hover:text-terracotta'}" aria-label="Favorite">${isFav ? '♥' : '♡'}</button>
+              <div class="w-36 h-36 transition-transform duration-300 hover:scale-105">${getProductSVG(p)}</div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] font-semibold text-ochre uppercase tracking-wider mb-1">${ornObj ? ornObj[lang].name : ''}</div>
+                <h3 class="font-serif text-lg font-bold text-forest leading-snug mb-1.5 cursor-pointer hover:text-terracotta" onclick="openProductModal('${p.id}')">${p[lang].name}</h3>
+                <p class="text-xs text-ink/75 line-clamp-2 mb-3">${p[lang].desc}</p>
+              </div>
+              <div>
+                <div class="flex items-center justify-between pt-3 border-t border-forest/10 mb-3">
+                  <span class="font-serif text-xl font-bold text-terracotta">${p.price} ₴</span>
+                  <button type="button" onclick="openProductModal('${p.id}')" class="text-xs font-semibold text-forest underline underline-offset-4 hover:text-terracotta">${t('btnDetails')}</button>
+                </div>
+                ${p.comingSoon
+                  ? `<button type="button" onclick="openNotifyModal('${p.id}')" class="w-full py-2.5 rounded-full bg-ochre text-white text-xs font-semibold hover:bg-[#a67a29] transition-colors">${t('btnNotify')}</button>`
+                  : `<button type="button" onclick="addToCart('${p.id}')" class="w-full py-2.5 rounded-full bg-forest text-linen text-xs font-semibold hover:bg-forestDark transition-colors">${t('btnAddToCart')}</button>`
+                }
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    ['filter-search', 'filter-audience', 'filter-ornament', 'filter-sort'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderCatalog);
+    });
+    document.getElementById('filter-price').addEventListener('input', e => {
+      document.getElementById('price-range-val').textContent = e.target.value + ' ₴';
+      updateSliderFill(e.target, '#9E3A24', '#E2D9C8');
+      renderPricePresets();
+      renderCatalog();
+    });
+
+    // ---------- 7. РЕАЛІСТИЧНА ІНТЕРАКТИВНА МАПА ЗАПОРІЖЖЯ (LEAFLET + SVG) ----------
+    function initLeafletMap() {
+      if (typeof L === 'undefined') { setMapMode('svg'); return; }
+      try {
+        leafletMap = L.map('zp-leaflet-map', { scrollWheelZoom: false }).setView([47.826, 35.155], 12);
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+          attribution: '&copy; OpenStreetMap &copy; CARTO',
+          maxZoom: 18
+        }).addTo(leafletMap);
+
+        // Полігон Правого берега (Дніпровський правий + Хортицький / Бабурка)
+        rightBankPoly = L.polygon([
+          [47.882, 35.020], [47.875, 35.088], [47.855, 35.082],
+          [47.835, 35.055], [47.805, 35.058], [47.775, 35.085],
+          [47.770, 35.015]
+        ], { color: '#9E3A24', weight: 2, dashArray: '6, 6', fillColor: '#9E3A24', fillOpacity: 0.16 }).addTo(leafletMap);
+
+        // Полігон Лівого берега (Олександрівський + Вознесенівський)
+        leftBankPoly = L.polygon([
+          [47.860, 35.105], [47.865, 35.175], [47.810, 35.215],
+          [47.795, 35.170], [47.825, 35.125]
+        ], { color: '#183823', weight: 1.5, fillColor: '#183823', fillOpacity: 0.08 }).addTo(leafletMap);
+
+        // Пульсуючий маркер майстерні (просп. Соборний, 70)
+        const pinIcon = L.divIcon({ className: '', html: '<div class="workshop-pin"></div>', iconSize: [24, 24], iconAnchor: [12, 12] });
+        workshopMarker = L.marker([47.8166, 35.1823], { icon: pinIcon }).addTo(leafletMap);
+
+        // Орієнтири: Хортиця та ДніпроГЕС
+        const dotIcon = (color) => L.divIcon({ className: '', html: `<div style="width:10px;height:10px;border-radius:50%;background:${color};border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,0.4)"></div>`, iconSize: [10, 10], iconAnchor: [5, 5] });
+        khortytsiaMarker = L.marker([47.828, 35.095], { icon: dotIcon('#183823') }).addTo(leafletMap);
+        dniprohesMarker = L.marker([47.869, 35.087], { icon: dotIcon('#C49238') }).addTo(leafletMap);
+
+        updateLeafletPopups();
+      } catch (e) {
+        setMapMode('svg');
+      }
+    }
+
+    function updateLeafletPopups() {
+      if (!leafletMap) return;
+      if (workshopMarker) {
+        workshopMarker.bindPopup(lang === 'uk'
+          ? `<strong>Майстерня «ЕТНО-СТИЛЬ»</strong><br/>просп. Соборний, 70 (Лівий берег)<br/>Пн–Пт 09:00–18:00 • Самовивіз сьогодні`
+          : `<strong>«ETNO-STYLE» Workshop</strong><br/>70 Sobornyi Ave (Left Bank)<br/>Mon–Fri 09:00–18:00 • Pickup Today`);
+      }
+      if (rightBankPoly) {
+        rightBankPoly.bindPopup(lang === 'uk'
+          ? `<strong style="color:#9E3A24">Правий берег Запоріжжя</strong><br/>Через безпекову ситуацію доставка триває +1–3 дні.`
+          : `<strong style="color:#9E3A24">Right Bank of Zaporizhzhia</strong><br/>Due to the security situation, delivery takes +1–3 extra days.`);
+      }
+      if (leftBankPoly) {
+        leftBankPoly.bindPopup(lang === 'uk'
+          ? `<strong>Лівий берег Запоріжжя</strong><br/>Стандартна місцева доставка та самовивіз.`
+          : `<strong>Left Bank of Zaporizhzhia</strong><br/>Standard local delivery & workshop pickup.`);
+      }
+      if (khortytsiaMarker) khortytsiaMarker.bindTooltip(lang === 'uk' ? 'о. Хортиця' : 'Khortytsia Island');
+      if (dniprohesMarker) dniprohesMarker.bindTooltip(lang === 'uk' ? 'ДніпроГЕС' : 'DniproHES Dam');
+    }
+
+    function updateSVGMapLabels() {
+      const m = lang === 'uk'
+        ? { dniprohes: 'ДніпроГЕС', khortytsia: 'о. Хортиця', rTitle: 'ПРАВИЙ БЕРЕГ', rSub: 'Доставка +1–3 дні', baburka: 'Хортицький (Бабурка)', lTitle: 'ЛІВИЙ БЕРЕГ', voznes: 'Вознесенівський', oleks: 'Олександрівський', dubovka: 'Дубовий Гай', sobornyi: 'просп. Соборний', pinT: 'ЕТНО-СТИЛЬ', pinA: 'просп. Соборний, 70' }
+        : { dniprohes: 'DniproHES', khortytsia: 'Khortytsia', rTitle: 'RIGHT BANK', rSub: 'Delivery +1–3 days', baburka: 'Khortytskyi (Baburka)', lTitle: 'LEFT BANK', voznes: 'Voznesenivskyi', oleks: 'Oleksandrivskyi', dubovka: 'Dubovyi Hai', sobornyi: 'Sobornyi Ave', pinT: 'ETNO-STYLE', pinA: '70 Sobornyi Ave' };
+      document.getElementById('svg-dniprohes').textContent = m.dniprohes;
+      document.getElementById('svg-khortytsia').textContent = m.khortytsia;
+      document.getElementById('svg-right-title').textContent = m.rTitle;
+      document.getElementById('svg-right-sub').textContent = m.rSub;
+      document.getElementById('svg-baburka').textContent = m.baburka;
+      document.getElementById('svg-left-title').textContent = m.lTitle;
+      document.getElementById('svg-voznes').textContent = m.voznes;
+      document.getElementById('svg-oleks').textContent = m.oleks;
+      document.getElementById('svg-dubovka').textContent = m.dubovka;
+      document.getElementById('svg-sobornyi').textContent = m.sobornyi;
+      document.getElementById('svg-pin-title').textContent = m.pinT;
+      document.getElementById('svg-pin-addr').textContent = m.pinA;
+    }
+
+    window.setMapMode = function (mode) {
+      mapMode = mode;
+      document.getElementById('zp-leaflet-map').classList.toggle('hidden', mode !== 'live');
+      document.getElementById('zp-svg-map').classList.toggle('hidden', mode !== 'svg');
+      document.getElementById('map-focus-btns').classList.toggle('hidden', mode !== 'live');
+      document.getElementById('map-mode-live').className = mode === 'live' ? 'px-3 py-1.5 rounded-full bg-forest text-linen transition-all' : 'px-3 py-1.5 rounded-full text-forest hover:bg-linen/60 transition-all';
+      document.getElementById('map-mode-svg').className = mode === 'svg' ? 'px-3 py-1.5 rounded-full bg-forest text-linen transition-all' : 'px-3 py-1.5 rounded-full text-forest hover:bg-linen/60 transition-all';
+      if (mode === 'live' && leafletMap) setTimeout(() => leafletMap.invalidateSize(), 150);
+    };
+
+    window.focusMap = function (target) {
+      if (!leafletMap) return;
+      if (target === 'workshop') { leafletMap.flyTo([47.8166, 35.1823], 15); workshopMarker.openPopup(); }
+      else if (target === 'right') { leafletMap.flyTo([47.825, 35.050], 13); rightBankPoly.openPopup(); }
+      else { leafletMap.flyTo([47.826, 35.155], 12); }
+    };
+
+    // ---------- 8. B2B-КАЛЬКУЛЯТОР ІЗ КЛІКАБЕЛЬНИМИ РІВНЯМИ ----------
+    function populateB2B() {
+      const sel = document.getElementById('b2b-type');
+      const prev = sel.value || '420';
+      const opts = lang === 'uk'
+        ? [['420', 'Бавовняні шопери (420 ₴)'], ['240', 'Дерев’яні підставки (240 ₴)'], ['340', 'Соєві свічки (340 ₴)'], ['950', 'Корпоративні комбо-сети (950 ₴)']]
+        : [['420', 'Cotton Tote Bags (420 ₴)'], ['240', 'Wooden Stands (240 ₴)'], ['340', 'Soy Candles (340 ₴)'], ['950', 'Corporate Combo Sets (950 ₴)']];
+      sel.innerHTML = opts.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+      sel.value = prev;
+      calcB2B();
+    }
+
+    function renderB2BTiers(qty) {
+      const tiers = [
+        { q: 10, label: '10', sub: '0%' },
+        { q: 20, label: '20+', sub: '-10%' },
+        { q: 50, label: '50+', sub: '-15%' },
+        { q: 100, label: '100+', sub: '-20%' }
+      ];
+      const activeIdx = qty >= 100 ? 3 : (qty >= 50 ? 2 : (qty >= 20 ? 1 : 0));
+      document.getElementById('b2b-tiers').innerHTML = tiers.map((tr, i) => `
+        <button type="button" onclick="setB2BQty(${tr.q})" class="py-1.5 px-2 rounded-xl text-center text-[11px] font-bold transition-all border ${i === activeIdx ? 'bg-ochreLight text-forestDark border-ochreLight shadow-soft' : 'bg-forest/50 text-linen/75 border-linen/15 hover:border-ochreLight/60'}">
+          <div>${tr.label}</div><div class="text-[10px] opacity-85">${tr.sub}</div>
+        </button>
+      `).join('');
+    }
+
+    window.setB2BQty = function (q) {
+      document.getElementById('b2b-qty').value = q;
+      calcB2B();
+    };
+
+    function calcB2B() {
+      const slider = document.getElementById('b2b-qty');
+      updateSliderFill(slider, '#D6A449', 'rgba(255,255,255,0.18)');
+      const base = Number(document.getElementById('b2b-type').value);
+      const qty = Number(slider.value);
+      const logo = document.getElementById('b2b-logo').checked ? 35 : 0;
+      const pack = document.getElementById('b2b-pack').checked ? 45 : 0;
+      let disc = 0;
+      if (qty >= 100) disc = 20;
+      else if (qty >= 50) disc = 15;
+      else if (qty >= 20) disc = 10;
+
+      const rawUnit = base + logo + pack;
+      const unit = Math.round(rawUnit * (1 - disc / 100));
+      const total = unit * qty;
+      const savings = rawUnit * qty - total;
+      const days = qty >= 100 ? '10–14' : (qty >= 50 ? '7–10' : '4–6');
+
+      document.getElementById('b2b-qty-val').textContent = `${qty} ${lang === 'uk' ? 'шт.' : 'pcs'}`;
+      document.getElementById('b2b-unit-price').textContent = `${unit} ₴`;
+      document.getElementById('b2b-discount-pct').textContent = `${disc}%`;
+      document.getElementById('b2b-savings').textContent = `${savings.toLocaleString()} ₴`;
+      document.getElementById('b2b-lead-time').textContent = `${days} ${lang === 'uk' ? 'днів' : 'days'}`;
+      document.getElementById('b2b-total-price').textContent = `${total.toLocaleString()} ₴`;
+      renderB2BTiers(qty);
+    }
+
+    ['b2b-type', 'b2b-qty', 'b2b-logo', 'b2b-pack'].forEach(id => document.getElementById(id).addEventListener('input', calcB2B));
+    window.submitB2BRequest = () => showToast(lang === 'uk' ? 'B2B-запит надіслано! Менеджер зв’яжеться з вами.' : 'B2B inquiry sent! Our manager will contact you.');
+
+    // ---------- 9. ІНШІ СЕКЦІЇ (ОРНАМЕНТИ, ВИРОБНИЦТВО, НАБІР, БІРКА, ВІДГУКИ, FAQ, КОШИК) ----------
+    window.openProductModal = function (id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      activeModalProd = p;
+      const ornObj = ornaments.find(o => o.id === p.orn);
+      document.getElementById('pm-badge').textContent = p.comingSoon ? (lang === 'uk' ? '2-й етап • Скоро' : 'Stage 2 • Soon') : 'ETNO-STYLE';
+      document.getElementById('pm-svg').innerHTML = getProductSVG(p);
+      document.getElementById('pm-title').textContent = p[lang].name;
+      document.getElementById('pm-desc').textContent = p[lang].desc;
+      document.getElementById('pm-specs').innerHTML = `<div><strong>${lang === 'uk' ? 'Матеріал:' : 'Material:'}</strong> ${p[lang].mat}</div><div><strong>${lang === 'uk' ? 'Розмір:' : 'Size:'}</strong> ${p[lang].size}</div>`;
+      document.getElementById('pm-orn-story').innerHTML = `<strong>${ornObj[lang].name}:</strong> ${ornObj[lang].desc}`;
+      document.getElementById('pm-variant').innerHTML = p[lang].vars.map(v => `<option value="${v}">${v}</option>`).join('');
+
+      document.getElementById('pm-pers-check').checked = false;
+      document.getElementById('pm-pers-text').value = '';
+      document.getElementById('pm-pers-text').classList.add('hidden');
+      document.getElementById('pm-pers-wrap').classList.toggle('hidden', !!p.comingSoon);
+
+      const favBtn = document.getElementById('pm-fav-btn');
+      favBtn.textContent = favs.includes(p.id) ? '♥' : '♡';
+      favBtn.onclick = () => { toggleFav(p.id); favBtn.textContent = favs.includes(p.id) ? '♥' : '♡'; };
+
+      const actBtn = document.getElementById('pm-action-btn');
+      if (p.comingSoon) {
+        actBtn.textContent = t('btnNotify');
+        actBtn.onclick = () => { closeModal('product-modal'); openNotifyModal(p.id); };
+      } else {
+        actBtn.textContent = t('btnAddToCart');
+        actBtn.onclick = () => {
+          const v = document.getElementById('pm-variant').value;
+          const pers = document.getElementById('pm-pers-check').checked;
+          const persTxt = document.getElementById('pm-pers-text').value.trim();
+          addToCart(p.id, v, pers ? (persTxt || (lang === 'uk' ? 'Персоналізація' : 'Custom')) : '');
+          closeModal('product-modal');
+        };
+      }
+      updatePMPrice();
+      openModal('product-modal');
+    };
+
+    window.updatePMPrice = function () {
+      if (!activeModalProd) return;
+      const pers = document.getElementById('pm-pers-check').checked;
+      document.getElementById('pm-pers-text').classList.toggle('hidden', !pers);
+      document.getElementById('pm-price').textContent = (activeModalProd.price + (pers ? 50 : 0)) + ' ₴';
+    };
+
+    function renderOrnaments() {
+      document.getElementById('ornament-cards').innerHTML = ornaments.map(o => `
+        <button type="button" onclick="selectOrnament('${o.id}')" class="p-4 rounded-2xl border text-center transition-all flex flex-col items-center gap-2 ${activeOrnId === o.id ? 'bg-forest text-linen border-forest shadow-card' : 'bg-linen text-forest border-forest/15 hover:bg-craft'}">
+          <div class="w-16 h-16 bg-linen rounded-xl p-1.5"><svg class="w-full h-full"><use href="${o.svg}"></use></svg></div>
+          <span class="font-serif font-bold text-xs sm:text-sm">${o[lang].name}</span>
+        </button>
+      `).join('');
+      const cur = ornaments.find(o => o.id === activeOrnId) || ornaments[0];
+      document.getElementById('ornament-detail').innerHTML = `
+        <div class="flex items-center gap-4 mb-4">
+          <div class="w-20 h-20 bg-linen rounded-2xl p-2 border border-forest/10 flex-shrink-0"><svg class="w-full h-full"><use href="${cur.svg}"></use></svg></div>
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-terracotta">${cur[lang].origin}</div>
+            <h3 class="font-serif text-2xl font-bold text-forest">${cur[lang].name}</h3>
+            <div class="text-xs text-ink/70 mt-0.5">${cur[lang].region}</div>
+          </div>
+        </div>
+        <p class="text-sm text-ink/85 leading-relaxed mb-6">${cur[lang].desc}</p>
+        <button type="button" onclick="filterByOrnament('${cur.id}')" class="w-full py-3 rounded-full bg-forest text-linen text-sm font-semibold hover:bg-forestDark transition-colors">${t('btnShowOrnItems')}</button>
+      `;
+    }
+    window.selectOrnament = id => { activeOrnId = id; renderOrnaments(); };
+    window.filterByOrnament = id => { activeCat = 'all'; document.getElementById('filter-ornament').value = id; renderCategoryTabs(); renderCatalog(); document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' }); };
+
+    window.setProdTab = function (tab) {
+      activeProdTab = tab;
+      document.getElementById('prod-tab-shopper').className = tab === 'shopper' ? 'px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-forest text-linen transition-all' : 'px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-forest hover:bg-craft transition-all';
+      document.getElementById('prod-tab-stand').className = tab === 'stand' ? 'px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-forest text-linen transition-all' : 'px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-forest hover:bg-craft transition-all';
+      renderProduction();
+    };
+    function renderProduction() {
+      document.getElementById('production-steps').innerHTML = productionData[activeProdTab][lang].map(s => `
+        <div class="bg-linen rounded-2xl p-5 border border-forest/10 shadow-soft flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-9 h-9 rounded-full bg-forest text-linen font-bold text-xs flex items-center justify-center">${s.n}</span>
+              <span class="text-[11px] font-bold text-ochre bg-ochre/10 px-2.5 py-1 rounded-full">⏱ ${s.time}</span>
+            </div>
+            <h3 class="font-serif font-bold text-base text-forest mb-1.5">${s.t}</h3>
+            <p class="text-xs text-ink/75 leading-relaxed mb-3">${s.d}</p>
+          </div>
+          <div class="pt-2.5 border-t border-forest/10 text-[11px] text-terracotta font-medium">${s.m}</div>
+        </div>
+      `).join('');
+    }
+
+    function populateGiftBuilder() {
+      const fill = (id, cat) => {
+        const el = document.getElementById(id);
+        const prev = el.value;
+        el.innerHTML = products.filter(p => p.cat === cat).map(p => `<option value="${p.id}">${p[lang].name} (${p.price} ₴)</option>`).join('');
+        if (prev) el.value = prev;
+      };
+      fill('gb-textile', 'textile'); fill('gb-wood', 'wood'); fill('gb-candle', 'candles');
+      updateGiftBuilder();
+    }
+    function updateGiftBuilder() {
+      const items = ['gb-textile', 'gb-wood', 'gb-candle'].map(id => products.find(p => p.id === document.getElementById(id).value)).filter(Boolean);
+      const sum = items.reduce((s, p) => s + p.price, 0);
+      document.getElementById('gb-summary-list').innerHTML = items.map(p => `<li class="flex justify-between"><span>• ${p[lang].name}</span><strong>${p.price} ₴</strong></li>`).join('');
+      document.getElementById('gb-old-price').textContent = sum + ' ₴';
+      document.getElementById('gb-final-price').textContent = Math.round(sum * 0.9) + ' ₴';
+    }
+    ['gb-textile', 'gb-wood', 'gb-candle'].forEach(id => document.getElementById(id).addEventListener('change', updateGiftBuilder));
+    window.addGiftBoxToCart = function () {
+      const items = ['gb-textile', 'gb-wood', 'gb-candle'].map(id => products.find(p => p.id === document.getElementById(id).value)).filter(Boolean);
+      const final = Math.round(items.reduce((s, p) => s + p.price, 0) * 0.9);
+      cart.push({ key: 'gb-' + Date.now(), id: 's2', isGiftBox: true, variant: items.map(i => i[lang].name).join(' + '), pers: document.getElementById('gb-note').value.trim(), price: final, qty: 1 });
+      saveState(); renderCart();
+      showToast(lang === 'uk' ? 'Подарунковий набір додано у кошик!' : 'Gift Box added to cart!');
+    };
+
+    function populateTag3D() {
+      const sel = document.getElementById('tag-ornament-select');
+      const prev = sel.value || 'alatyr';
+      sel.innerHTML = ornaments.map(o => `<option value="${o.id}">${o[lang].name}</option>`).join('');
+      sel.value = prev;
+      updateTag3D();
+    }
+    function updateTag3D() {
+      const orn = ornaments.find(o => o.id === (document.getElementById('tag-ornament-select').value || 'alatyr')) || ornaments[0];
+      const txt = document.getElementById('tag-custom-text').value.trim() || t('phTagCustom');
+      document.getElementById('tag-front-svg').innerHTML = `<svg class="w-full h-full"><use href="${orn.svg}"></use></svg>`;
+      document.getElementById('tag-front-title').textContent = orn[lang].name;
+      document.getElementById('tag-front-custom').textContent = txt;
+      document.getElementById('tag-back-title').textContent = orn[lang].name;
+      document.getElementById('tag-back-desc').textContent = orn[lang].desc;
+    }
+    window.setTagPaper = function (type) {
+      tagPaper = type;
+      ['tag-front', 'tag-back'].forEach(id => {
+        const el = document.getElementById(id);
+        el.classList.remove('paper-craft', 'paper-linen', 'paper-cotton');
+        el.classList.add('paper-' + type);
+      });
+      ['craft', 'linen', 'cotton'].forEach(p => {
+        document.getElementById('paper-btn-' + p).classList.toggle('border-forest', p === type);
+        document.getElementById('paper-btn-' + p).classList.toggle('border-transparent', p !== type);
+      });
+    };
+    window.flipTag3D = () => { tagFlipped = !tagFlipped; document.getElementById('tag-3d-inner').classList.toggle('rotate-y-180', tagFlipped); };
+    document.getElementById('tag-ornament-select').addEventListener('change', updateTag3D);
+    document.getElementById('tag-custom-text').addEventListener('input', updateTag3D);
+
+    function renderStarPicker() {
+      document.getElementById('star-picker').innerHTML = [1, 2, 3, 4, 5].map(n => `<span onclick="reviewRating=${n}; renderStarPicker()" class="${n <= reviewRating ? 'text-ochre' : 'text-ink/25'}">★</span>`).join('');
+    }
+    function renderReviews() {
+      const all = [...userReviews, ...defaultReviews.map(r => ({ rating: r.rating, name: r[lang].name, role: r[lang].role, text: r[lang].text }))];
+      document.getElementById('reviews-list').innerHTML = all.map(r => `
+        <div class="bg-linen rounded-2xl p-5 border border-forest/10 shadow-soft flex flex-col justify-between">
+          <div>
+            <div class="text-ochre text-sm mb-2">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div>
+            <p class="text-xs sm:text-sm text-ink/85 leading-relaxed mb-4">«${r.text}»</p>
+          </div>
+          <div class="pt-3 border-t border-forest/10">
+            <div class="font-serif font-bold text-sm text-forest">${r.name}</div>
+            <div class="text-[11px] text-ink/60">${r.role}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+    document.getElementById('review-form').addEventListener('submit', e => {
+      e.preventDefault();
+      userReviews.unshift({ name: document.getElementById('rev-name').value.trim(), role: document.getElementById('rev-role').value.trim(), rating: reviewRating, text: document.getElementById('rev-text').value.trim() });
+      saveState(); renderReviews(); e.target.reset(); reviewRating = 5; renderStarPicker();
+      showToast(lang === 'uk' ? 'Дякуємо! Ваш відгук опубліковано.' : 'Thank you! Your review is published.');
+    });
+
+    function renderFAQ() {
+      document.getElementById('faq-accordion').innerHTML = faqData[lang].map((item, idx) => `
+        <div class="bg-linen rounded-2xl border border-forest/10 overflow-hidden shadow-soft">
+          <button type="button" onclick="toggleFaq(${idx})" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-serif font-bold text-forest text-sm sm:text-base hover:bg-craft/40">
+            <span>${item.q}</span><span id="faq-ico-${idx}" class="text-terracotta text-lg font-sans">${idx === 0 ? '−' : '+'}</span>
+          </button>
+          <div id="faq-ans-${idx}" class="${idx === 0 ? '' : 'hidden'} px-5 pb-4 text-xs sm:text-sm text-ink/80 leading-relaxed border-t border-forest/10 pt-3">${item.a}</div>
+        </div>
+      `).join('');
+    }
+    window.toggleFaq = idx => {
+      const hidden = document.getElementById('faq-ans-' + idx).classList.toggle('hidden');
+      document.getElementById('faq-ico-' + idx).textContent = hidden ? '+' : '−';
+    };
+
+    function populateSketchSelect() {
+      const opts = lang === 'uk' ? ['Бавовняний шопер', 'Дерев’яна підставка', 'Соєва свічка', 'Подарунковий набір'] : ['Cotton Tote Bag', 'Wooden Phone Stand', 'Soy Candle', 'Gift Set'];
+      document.getElementById('sk-item').innerHTML = opts.map(o => `<option value="${o}">${o}</option>`).join('');
+    }
+
+    window.addToCart = function (prodId, variant = '', pers = '') {
+      const p = products.find(x => x.id === prodId);
+      if (!p || p.comingSoon) return;
+      const key = `${prodId}|${variant}|${pers}`;
+      const existing = cart.find(i => i.key === key);
+      if (existing) existing.qty += 1;
+      else cart.push({ key, id: prodId, variant: variant || p[lang].vars[0], pers, price: p.price + (pers ? 50 : 0), qty: 1 });
+      saveState(); renderCart();
+      showToast(lang === 'uk' ? `«${p.uk.name}» додано в кошик` : `«${p.en.name}» added to cart`);
+    };
+    window.changeCartQty = function (key, delta) {
+      const item = cart.find(i => i.key === key);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.key !== key);
+      saveState(); renderCart();
+    };
+    window.toggleFav = function (id) {
+      favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id];
+      saveState(); renderCatalog(); renderFavs();
+    };
+    window.applyPromo = function () {
+      const code = document.getElementById('promo-input').value.trim().toUpperCase();
+      const st = document.getElementById('promo-status');
+      st.classList.remove('hidden');
+      promoApplied = code === 'ETNO10';
+      st.textContent = promoApplied ? (lang === 'uk' ? 'Промокод ETNO10 (-10%) активовано!' : 'Promo code ETNO10 (-10%) applied!') : (lang === 'uk' ? 'Невірний промокод. Спробуйте ETNO10' : 'Invalid code. Try ETNO10');
+      renderCart();
+    };
+    function getCartTotals() {
+      const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      return { sub, total: promoApplied ? Math.round(sub * 0.9) : sub };
+    }
+    function renderCart() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const { total } = getCartTotals();
+      document.getElementById('cart-badge').textContent = count;
+      document.getElementById('cart-total').textContent = `${total} ₴`;
+      document.getElementById('open-checkout-btn').disabled = cart.length === 0;
+      document.getElementById('free-ship-bar').style.width = Math.min(100, Math.round((total / 1000) * 100)) + '%';
+      document.getElementById('free-ship-text').textContent = total >= 1000 ? t('freeShipDone') : `${t('freeShipLeft')} ${1000 - total} ₴`;
+
+      const box = document.getElementById('cart-items');
+      if (!cart.length) { box.innerHTML = `<div class="text-center py-12 text-sm text-ink/60">${t('emptyCart')}</div>`; return; }
+      box.innerHTML = cart.map(item => {
+        const p = products.find(x => x.id === item.id);
+        const title = item.isGiftBox ? (lang === 'uk' ? 'Власний крафт-набір (-10%)' : 'Custom Gift Box (-10%)') : (p ? p[lang].name : item.id);
+        return `
+          <div class="flex gap-3 p-3 rounded-2xl bg-craft/40 border border-forest/10">
+            <div class="w-14 h-14 bg-linen rounded-xl p-1 flex-shrink-0">${p ? getProductSVG(p) : ''}</div>
+            <div class="flex-1 min-w-0">
+              <div class="font-serif font-bold text-xs text-forest leading-snug">${title}</div>
+              <div class="text-[11px] text-ink/65 truncate">${item.variant}${item.pers ? ' • ' + item.pers : ''}</div>
+              <div class="flex items-center justify-between mt-2">
+                <div class="inline-flex items-center rounded-full bg-linen border border-forest/15 text-xs">
+                  <button type="button" onclick="changeCartQty('${item.key}', -1)" class="px-2 py-0.5 font-bold">−</button>
+                  <span class="px-1.5 font-bold">${item.qty}</span>
+                  <button type="button" onclick="changeCartQty('${item.key}', 1)" class="px-2 py-0.5 font-bold">+</button>
+                </div>
+                <strong class="text-xs text-forest">${item.price * item.qty} ₴</strong>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    function renderFavs() {
+      document.getElementById('fav-badge').textContent = favs.length;
+      const box = document.getElementById('fav-items');
+      if (!favs.length) { box.innerHTML = `<div class="text-center py-12 text-sm text-ink/60">${t('emptyFav')}</div>`; return; }
+      box.innerHTML = favs.map(id => {
+        const p = products.find(x => x.id === id);
+        if (!p) return '';
+        return `
+          <div class="flex items-center gap-3 p-3 rounded-2xl bg-craft/40 border border-forest/10">
+            <div class="w-14 h-14 bg-linen rounded-xl p-1 flex-shrink-0">${getProductSVG(p)}</div>
+            <div class="flex-1 min-w-0">
+              <div class="font-serif font-bold text-xs text-forest">${p[lang].name}</div>
+              <div class="text-xs font-bold text-terracotta">${p.price} ₴</div>
+            </div>
+            ${p.comingSoon ? '' : `<button type="button" onclick="addToCart('${p.id}')" class="px-3 py-1.5 rounded-full bg-forest text-linen text-[11px] font-semibold">${t('btnAddToCart')}</button>`}
+            <button type="button" onclick="toggleFav('${p.id}')" class="text-ink/40 hover:text-terracotta">✕</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function populateCheckoutDelivery() {
+      const sel = document.getElementById('co-delivery');
+      const opts = lang === 'uk'
+        ? [['pickup', '1. Самовивіз: м. Запоріжжя, просп. Соборний, 70'], ['left', '2. Кур’єр по Запоріжжю — лівий берег'], ['right', '3. Кур’єр по Запоріжжю — правий берег (+1–3 дні)'], ['ukraine', '4. Нова Пошта / Укрпошта в інші міста (+1–3 дні)']]
+        : [['pickup', '1. Pickup: 70 Sobornyi Ave, Zaporizhzhia'], ['left', '2. Courier in Zaporizhzhia — Left Bank'], ['right', '3. Courier in Zaporizhzhia — Right Bank (+1–3 days)'], ['ukraine', '4. Nova Poshta / Ukrposhta to other cities (+1–3 days)']];
+      sel.innerHTML = opts.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+      checkDeliveryWarning();
+    }
+    window.checkDeliveryWarning = () => {
+      const v = document.getElementById('co-delivery').value;
+      document.getElementById('co-security-warning').classList.toggle('hidden', !(v === 'right' || v === 'ukraine'));
+    };
+    window.openCheckoutModal = () => {
+      closeModal('cart-drawer');
+      document.getElementById('checkout-form').classList.remove('hidden');
+      document.getElementById('co-success').classList.add('hidden');
+      document.getElementById('co-total').textContent = getCartTotals().total + ' ₴';
+      checkDeliveryWarning();
+      openModal('checkout-modal');
+    };
+    document.getElementById('checkout-form').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('co-order-num').textContent = '#ES-2026-' + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('co-order-summary').textContent = `${getCartTotals().total} ₴ • ${document.getElementById('co-delivery').selectedOptions[0].textContent}`;
+      cart = []; promoApplied = false; saveState(); renderCart();
+      document.getElementById('checkout-form').classList.add('hidden');
+      document.getElementById('co-success').classList.remove('hidden');
+    });
+
+    window.openModal = id => { const el = document.getElementById(id); el.classList.remove('hidden'); el.classList.add('flex'); };
+    window.closeModal = id => { const el = document.getElementById(id); el.classList.add('hidden'); el.classList.remove('flex'); };
+    window.openCartDrawer = () => { document.getElementById('cart-drawer').classList.remove('hidden'); renderCart(); };
+    window.openFavDrawer = () => { document.getElementById('fav-drawer').classList.remove('hidden'); renderFavs(); };
+    window.openBookletModal = () => openModal('booklet-modal');
+    window.openNotifyModal = id => {
+      const p = products.find(x => x.id === id);
+      document.getElementById('notify-item-name').textContent = p ? p[lang].name : '';
+      openModal('notify-modal');
+    };
+    document.getElementById('notify-form').addEventListener('submit', e => {
+      e.preventDefault(); closeModal('notify-modal'); e.target.reset();
+      showToast(lang === 'uk' ? 'Ви підписалися на сповіщення про 2-й етап!' : 'Subscribed to Stage 2 launch!');
+    });
+    document.getElementById('sketch-form').addEventListener('submit', e => {
+      e.preventDefault(); e.target.reset();
+      showToast(lang === 'uk' ? 'Запит на індивідуальний ескіз надіслано!' : 'Custom sketch request sent!');
+    });
+    ['product-modal', 'booklet-modal', 'notify-modal', 'checkout-modal', 'cart-drawer', 'fav-drawer'].forEach(id => {
+      document.getElementById(id).addEventListener('click', e => { if (e.target.id === id) closeModal(id); });
+    });
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => document.getElementById('mobile-menu').classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden')));
+
+    // ---------- ІНІЦІАЛІЗАЦІЯ ----------
+    renderStarPicker();
+    initLeafletMap();
+    setLanguage(lang);
+    updateSliderFill(document.getElementById('filter-price'), '#9E3A24', '#E2D9C8');
+  </script>
+</body>
+</html>
